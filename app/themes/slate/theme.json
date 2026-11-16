@@ -1,0 +1,9 @@
+{
+  "name": "slate",
+  "title": "Slate",
+  "version": "1.5.1",
+  "author": "2.13 · zigmoon",
+  "description": "Dark, monochrome and quiet: flat blocks, thin rules, no images in the way.",
+  "scheme": "dark",
+  "colors": { "accent": "#0a66ff", "background": "#0b0d10" }
+}

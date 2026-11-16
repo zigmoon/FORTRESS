@@ -1,0 +1,149 @@
+/* Fortress — the house theme
+   The look of this site applied to a blog: Swiss grid, one accent, hairline
+   rules, a heavy rule where a rule should be heard, and mono labels everywhere a
+   label is metadata rather than prose. Tokens only, so it also renders dark. */
+
+:root {
+    --radius: 2px;
+    --gutter: clamp(18px, 5vw, 60px);
+}
+
+body:not(.landing-page) { background: var(--bg); }
+body:not(.landing-page) .container { max-width: 1180px; }
+
+/* Header: a thin rule, a square mark, mono links. */
+body:not(.landing-page) .site-header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: saturate(160%) blur(10px);
+}
+body:not(.landing-page) .header-inner { height: 64px; }
+body:not(.landing-page) .site-nav a {
+    font-size: .84rem;
+    color: var(--ink-2);
+    letter-spacing: .005em;
+}
+body:not(.landing-page) .site-nav a:hover { color: var(--ink); }
+body:not(.landing-page) .site-nav a.is-active { color: var(--accent); }
+
+/* Hero: centred, generous, one thick rule above the grid below it. */
+body:not(.landing-page) .page-hero {
+    background: var(--bg);
+    border-bottom: 0;
+    padding-block: clamp(64px, 9vw, 120px) clamp(30px, 4vw, 54px);
+    text-align: center;
+}
+body:not(.landing-page) .page-hero .eyebrow {
+    color: var(--dim);
+    font-family: var(--mono);
+    letter-spacing: .18em;
+}
+body:not(.landing-page) .page-hero h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4.1rem);
+    letter-spacing: -.05em;
+    line-height: 1.02;
+    max-width: 24ch;
+    margin: 0 auto .7rem;
+}
+body:not(.landing-page) .page-hero p {
+    color: var(--dim);
+    max-width: 56ch;
+    margin: 0 auto;
+    font-size: 1.02rem;
+}
+
+/* Posts: a hairline table, numbered, no covers — the copy is the visual. */
+body:not(.landing-page) .post-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    counter-reset: post;
+}
+body:not(.landing-page) .post-card { background: var(--bg); border: 0; }
+body:not(.landing-page) .post-card:hover { background: var(--hover); }
+body:not(.landing-page) .post-cover { display: none; }
+body:not(.landing-page) .post-card-body {
+    counter-increment: post;
+    padding: 1.6rem 1.5rem 1.7rem;
+    gap: .45rem;
+    position: relative;
+}
+body:not(.landing-page) .post-card-body::before {
+    content: counter(post, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: .66rem;
+    letter-spacing: .12em;
+    color: var(--dim);
+    display: block;
+    margin-bottom: .2rem;
+}
+body:not(.landing-page) .post-meta { color: var(--dim); }
+body:not(.landing-page) .post-card-body h2 { font-size: 1.14rem; letter-spacing: -.03em; line-height: 1.22; }
+body:not(.landing-page) .post-card-body p { color: var(--dim); line-height: 1.6; }
+body:not(.landing-page) .read-more { color: var(--accent); }
+
+/* Article: a narrow measure, a heavy rule under the meta, a drop cap. */
+body:not(.landing-page) .article-inner { max-width: 680px; padding-top: clamp(48px, 7vw, 96px); }
+body:not(.landing-page) .article-head h1 {
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    letter-spacing: -.05em;
+    line-height: 1.02;
+}
+body:not(.landing-page) .article-lead {
+    font-size: 1.08rem;
+    color: var(--ink-2);
+    border-left: 2px solid var(--ink);
+    padding-left: 1rem;
+}
+body:not(.landing-page) .article-meta {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding-top: .55rem;
+    color: var(--dim);
+}
+body:not(.landing-page) .prose { font-size: 1.02rem; line-height: 1.78; }
+body:not(.landing-page) .prose > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--display);
+    font-size: 3rem;
+    line-height: .92;
+    padding: .06em .1em 0 0;
+    color: var(--ink);
+}
+body:not(.landing-page) .prose h2 {
+    letter-spacing: -.03em;
+    padding-bottom: .28em;
+    border-bottom: 1px solid var(--line);
+}
+body:not(.landing-page) .prose blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.1em;
+    color: var(--ink-2);
+}
+body:not(.landing-page) .section-alt { background: var(--bg-soft); }
+
+/* Footer: the inverted band of the landing page, same rule structure. It stays
+   dark in both schemes (the dark scheme only raises it), so the text on it is a
+   fixed light ink rather than a token that flips. */
+body:not(.landing-page) .site-footer {
+    background: var(--band-bg);
+    color: var(--band-dim);
+    border-top: 0;
+}
+body:not(.landing-page) .site-footer .footer-title { color: var(--band-dim); }
+body:not(.landing-page) .site-footer .footer-links a { color: var(--band-ink); }
+body:not(.landing-page) .site-footer .footer-links a:hover { color: #ffffff; }
+body:not(.landing-page) .site-footer .brand,
+body:not(.landing-page) .site-footer .brand-text { color: var(--band-ink); }
+body:not(.landing-page) .site-footer .footer-bottom {
+    border-top: 1px solid var(--band-line);
+    color: var(--band-dim);
+}
+
+@media (max-width: 860px) {
+    body:not(.landing-page) .post-grid { grid-template-columns: 1fr; }
+}

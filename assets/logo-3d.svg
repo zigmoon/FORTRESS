@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="320" height="380" role="img" aria-label="Fortress CMS">
+  <!-- Isometric mark. Flat facets (no gradients) so it renders identically
+       everywhere, with the Fortress gate mark engraved on the front face. -->
+  <ellipse cx="160" cy="332" rx="112" ry="26" fill="#0b0d10" fill-opacity="0.13"/>
+  <ellipse cx="160" cy="332" rx="70" ry="16" fill="#0b0d10" fill-opacity="0.1"/>
+
+  <!-- top -->
+  <polygon points="160,190 263.9,130 160,70 56.1,130" fill="#eef4fb"/>
+  <polygon points="160,178 245,121 160,79 75,121" fill="#f7fafd"/>
+
+  <!-- right -->
+  <polygon points="160,190 263.9,130 263.9,260 160,320" fill="#0043c8"/>
+  <!-- left -->
+  <polygon points="160,190 56.1,130 56.1,260 160,320" fill="#0a66ff"/>
+
+  <!-- facet edges -->
+  <polyline points="56.1,130 160,190 263.9,130" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6"/>
+  <polyline points="160,190 160,320" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+  <polyline points="56.1,130 56.1,260 160,320" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.2"/>
+  <polyline points="263.9,130 263.9,260 160,320" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2"/>
+
+  <!-- Fortress gate mark, projected on the left face -->
+  <g transform="matrix(103.9,60,0,-130,56.1,260)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="matrix(0.031,0,0,-0.031,0.128,0.872)">
+      <path d="M4 9V4.5h4.5V7h7V4.5H20V9"/>
+      <path d="M4 9v10.5h16V9"/>
+      <path d="M9.5 19.5v-4.5h5v4.5"/>
+    </g>
+  </g>
+</svg>

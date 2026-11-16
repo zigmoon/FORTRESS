@@ -1,0 +1,184 @@
+/* Photo — the gallery theme
+   Ships dark by default, because a photograph reads better on a dark ground:
+   nothing competes with the image, captions drop to mono metadata, and the frame
+   edges disappear. The photograph carries the layout, so there are no cards, no
+   shadows and no decorative fills.
+
+   Tokens only: every colour below is a variable, so the light scheme keeps the
+   same structure and only swaps its ground. */
+
+:root {
+    --radius: 0px;
+    --gutter: clamp(16px, 4vw, 44px);
+}
+
+body:not(.landing-page) { background: var(--bg); }
+body:not(.landing-page) .container { max-width: 1440px; }
+
+/* Header: no fill until you scroll past the photographs, one hairline. */
+body:not(.landing-page) .site-header {
+    background: var(--header-bg);
+    backdrop-filter: saturate(120%) blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+body:not(.landing-page) .header-inner { height: 68px; }
+body:not(.landing-page) .site-nav a {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--dim);
+}
+body:not(.landing-page) .site-nav a:hover { color: var(--ink); }
+body:not(.landing-page) .site-nav a.is-active { color: var(--ink); }
+
+/* Hero: a small mono label, then display type as large as the viewport allows. */
+body:not(.landing-page) .page-hero {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(64px, 10vw, 132px) clamp(28px, 4vw, 52px);
+}
+body:not(.landing-page) .page-hero .eyebrow {
+    color: var(--dim);
+    font-family: var(--mono);
+    letter-spacing: .2em;
+}
+body:not(.landing-page) .page-hero h1 {
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    letter-spacing: -.055em;
+    line-height: .98;
+    max-width: 20ch;
+    margin-bottom: .7rem;
+}
+body:not(.landing-page) .page-hero p {
+    color: var(--dim);
+    max-width: 48ch;
+    font-size: 1rem;
+}
+
+/* Posts: a contact sheet. Two frames per row, no gutters, no card fill: the
+   image is edge to edge and the caption sits underneath, like a print mount. */
+body:not(.landing-page) .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.6vw, 22px);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    padding-bottom: clamp(24px, 4vw, 48px);
+}
+body:not(.landing-page) .post-card {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    gap: 0;
+    overflow: visible;
+}
+body:not(.landing-page) .post-card:hover { background: none; }
+body:not(.landing-page) .post-cover {
+    aspect-ratio: 3 / 2;
+    border: 0;
+    border-radius: 0;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+body:not(.landing-page) .post-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.001);
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .25s ease;
+}
+body:not(.landing-page) .post-card:hover .post-cover img { transform: scale(1.035); }
+body:not(.landing-page) .post-card-body {
+    padding: .85rem 0 1.9rem;
+    gap: .3rem;
+    border-bottom: 1px solid var(--line);
+}
+body:not(.landing-page) .post-card-body h2 { font-size: 1.1rem; letter-spacing: -.025em; line-height: 1.25; }
+body:not(.landing-page) .post-card-body h2 a { color: var(--ink); }
+body:not(.landing-page) .post-card-body h2 a:hover { color: var(--accent); }
+body:not(.landing-page) .post-card-body p {
+    color: var(--dim);
+    font-size: .88rem;
+    line-height: 1.55;
+    max-width: 46ch;
+}
+body:not(.landing-page) .post-meta {
+    color: var(--dim);
+    font-size: .6rem;
+    letter-spacing: .16em;
+}
+body:not(.landing-page) .read-more {
+    color: var(--ink);
+    font-size: .64rem;
+    letter-spacing: .12em;
+    padding-top: .55rem;
+}
+body:not(.landing-page) .read-more:hover { color: var(--accent); }
+
+/* The lead frame of a list is the one the eye should land on: full width. */
+body:not(.landing-page) .post-grid > .post-card:first-child { grid-column: 1 / -1; }
+body:not(.landing-page) .post-grid > .post-card:first-child .post-cover { aspect-ratio: 21 / 9; }
+body:not(.landing-page) .post-grid > .post-card:first-child h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    letter-spacing: -.035em;
+    line-height: 1.12;
+}
+
+/* Article: the photograph bleeds, the prose stays a measure you can read. */
+body:not(.landing-page) .article-cover {
+    border: 0;
+    border-radius: 0;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+}
+body:not(.landing-page) .article-inner { max-width: 780px; padding-top: clamp(40px, 6vw, 84px); }
+body:not(.landing-page) .article-head h1 {
+    font-size: clamp(2rem, 4.6vw, 3.2rem);
+    letter-spacing: -.05em;
+    line-height: 1.02;
+}
+body:not(.landing-page) .article-lead {
+    color: var(--ink-2);
+    font-size: 1.08rem;
+    border-left: 1px solid var(--line-2);
+    padding-left: 1rem;
+}
+body:not(.landing-page) .article-meta {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+    letter-spacing: .12em;
+}
+body:not(.landing-page) .prose { font-size: 1.02rem; line-height: 1.82; color: var(--ink-2); }
+body:not(.landing-page) .prose h2 { color: var(--ink); letter-spacing: -.03em; }
+body:not(.landing-page) .prose blockquote {
+    border-left: 1px solid var(--line-2);
+    padding-left: 1.1em;
+    color: var(--ink);
+    font-style: italic;
+}
+body:not(.landing-page) .prose figure figcaption {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: .55rem;
+}
+body:not(.landing-page) .section-alt { background: var(--bg-soft); }
+
+/* Footer: one hairline, nothing else. */
+body:not(.landing-page) .site-footer { background: var(--footer-bg); border-top: 1px solid var(--line); }
+body:not(.landing-page) .footer-title { color: var(--dim); font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+@media (max-width: 860px) {
+    body:not(.landing-page) .post-grid { grid-template-columns: 1fr; }
+    body:not(.landing-page) .post-grid > .post-card:first-child .post-cover { aspect-ratio: 3 / 2; }
+    body:not(.landing-page) .article-cover { aspect-ratio: 3 / 2; }
+}

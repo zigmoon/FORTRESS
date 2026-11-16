@@ -1,0 +1,60 @@
+/* Editorial — long-form variant of the Fortress theme
+   More air, narrower measure, heavier rules, drop cap. */
+
+:root {
+    --radius: 2px;
+    --gutter: clamp(20px, 6vw, 72px);
+}
+
+body:not(.landing-page) { background: var(--bg); }
+body:not(.landing-page) .site-header { background: var(--header-bg); border-bottom: 1px solid var(--line-strong); }
+
+body:not(.landing-page) .article-inner {
+    max-width: 700px;
+    padding-top: clamp(44px, 7vw, 92px);
+}
+
+body:not(.landing-page) .article-head h1 {
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
+    letter-spacing: -.045em;
+    line-height: 1.02;
+}
+
+body:not(.landing-page) .article-meta {
+    border-top: 2px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
+    padding-top: .55rem;
+}
+
+body:not(.landing-page) .article-lead {
+    font-size: 1.1rem;
+    border-left: 2px solid var(--line-strong);
+    padding-left: 1rem;
+}
+
+body:not(.landing-page) .prose { font-size: 1.02rem; line-height: 1.78; }
+
+body:not(.landing-page) .prose > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--display);
+    font-size: 3rem;
+    line-height: .92;
+    padding: .06em .09em 0 0;
+    color: var(--ink);
+}
+
+body:not(.landing-page) .prose h2 {
+    margin-top: 2.4em;
+    padding-bottom: .28em;
+    border-bottom: 1px solid var(--line);
+}
+
+body:not(.landing-page) .prose blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.1em;
+    font-size: 1.04rem;
+    color: var(--ink);
+}
+
+body:not(.landing-page) .post-grid { border-top: 2px solid var(--line-strong); }
+body:not(.landing-page) .site-footer { background: var(--footer-bg); border-top: 2px solid var(--line-strong); }

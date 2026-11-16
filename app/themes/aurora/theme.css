@@ -1,0 +1,29 @@
+/* Aurora — default Fortress theme
+   White ground, hairline rules, one tech blue. */
+
+:root {
+    --radius: 2px;
+}
+
+body:not(.landing-page) { background: var(--bg); }
+
+body:not(.landing-page) .site-header { background: var(--header-bg); }
+
+body:not(.landing-page) .page-hero {
+    background: var(--hero-bg);
+    border-bottom: 1px solid var(--line);
+}
+
+body:not(.landing-page) .page-hero h1 { letter-spacing: -.04em; }
+
+body:not(.landing-page) .prose blockquote {
+    border-left: 3px solid var(--accent);
+    color: var(--ink-2);
+}
+
+body:not(.landing-page) .prose h2 {
+    padding-bottom: .3em;
+    border-bottom: 1px solid var(--line);
+}
+
+body:not(.landing-page) .site-footer { background: var(--footer-bg); }

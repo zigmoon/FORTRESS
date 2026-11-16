@@ -1,0 +1,9 @@
+{
+  "name": "fortress",
+  "title": "Fortress",
+  "version": "1.5.1",
+  "author": "2.13 · zigmoon",
+  "description": "The house look of this site: Swiss grid, hairline rules, mono labels, one accent.",
+  "scheme": "light",
+  "colors": { "accent": "#0a66ff", "background": "#ffffff" }
+}

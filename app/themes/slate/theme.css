@@ -1,0 +1,123 @@
+/* Slate — dark, monochrome, quiet
+   Ships dark by default. No decorative fills, no covers: flat blocks separated by
+   a single hairline, small mono labels, one accent used sparingly. Tokens only,
+   so the light scheme keeps the same restrained structure. */
+
+:root {
+    --radius: 2px;
+    --gutter: clamp(18px, 5.2vw, 62px);
+}
+
+body:not(.landing-page) { background: var(--bg); }
+body:not(.landing-page) .container { max-width: 1120px; }
+
+/* Header: no shadow, no blur, one line. */
+body:not(.landing-page) .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+body:not(.landing-page) .header-inner { height: 62px; }
+body:not(.landing-page) .site-nav a {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--dim);
+}
+body:not(.landing-page) .site-nav a:hover,
+body:not(.landing-page) .site-nav a.is-active { color: var(--ink); }
+
+/* Hero: a short label, a calm headline, nothing else. */
+body:not(.landing-page) .page-hero {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(46px, 6.4vw, 82px) clamp(22px, 3vw, 38px);
+    max-width: none;
+}
+body:not(.landing-page) .page-hero .eyebrow {
+    color: var(--dim);
+    font-family: var(--mono);
+    letter-spacing: .18em;
+}
+body:not(.landing-page) .page-hero h1 {
+    font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+    letter-spacing: -.035em;
+    line-height: 1.1;
+    font-weight: 600;
+    max-width: 26ch;
+}
+body:not(.landing-page) .page-hero p { color: var(--dim); max-width: 52ch; font-size: .97rem; }
+
+/* Posts: a flat list of blocks, one rule between each, no covers. */
+body:not(.landing-page) .post-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+}
+body:not(.landing-page) .post-card {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16ch;
+    align-items: start;
+}
+body:not(.landing-page) .post-card:hover { background: var(--surface); }
+body:not(.landing-page) .post-cover { display: none; }
+body:not(.landing-page) .post-card-body {
+    padding: 1.5rem 1.6rem 1.6rem 0;
+    gap: .35rem;
+    grid-column: 1;
+}
+body:not(.landing-page) .post-card-body h2 { font-size: 1.05rem; letter-spacing: -.02em; line-height: 1.3; font-weight: 600; }
+body:not(.landing-page) .post-card-body p {
+    color: var(--dim);
+    font-size: .9rem;
+    line-height: 1.6;
+    max-width: 68ch;
+}
+body:not(.landing-page) .post-meta { color: var(--dim); font-size: .62rem; letter-spacing: .12em; }
+body:not(.landing-page) .read-more {
+    color: var(--dim);
+    grid-column: 2;
+    justify-self: end;
+    align-self: start;
+    padding-top: 1.75rem;
+    font-size: .66rem;
+}
+body:not(.landing-page) .post-card:hover .read-more { color: var(--accent); }
+
+/* Article: wide measure, no ornament, one accent on the quote. */
+body:not(.landing-page) .article-inner { max-width: 760px; padding-top: clamp(42px, 6vw, 78px); }
+body:not(.landing-page) .article-head h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.035em; line-height: 1.1; }
+body:not(.landing-page) .article-lead { color: var(--ink-2); font-size: 1rem; }
+body:not(.landing-page) .article-meta {
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+}
+body:not(.landing-page) .prose { font-size: .99rem; line-height: 1.8; color: var(--ink-2); }
+body:not(.landing-page) .prose h2 { color: var(--ink); font-size: 1.1rem; margin-top: 2.4em; }
+body:not(.landing-page) .prose blockquote {
+    border-left: 1px solid var(--accent);
+    padding-left: 1.1em;
+    color: var(--ink);
+    font-size: 1rem;
+}
+body:not(.landing-page) .section-alt { background: var(--bg-soft); }
+
+/* Footer: flat, one rule, mono labels. */
+body:not(.landing-page) .site-footer { background: var(--bg); border-top: 1px solid var(--line); }
+body:not(.landing-page) .footer-title { color: var(--dim); }
+body:not(.landing-page) .footer-bottom { border-top: 1px solid var(--line-soft); }
+
+@media (max-width: 720px) {
+    body:not(.landing-page) .post-card { grid-template-columns: 1fr; }
+    body:not(.landing-page) .post-card-body { padding-right: 0; }
+    body:not(.landing-page) .read-more { grid-column: 1; justify-self: start; padding: 0 0 1.2rem; }
+}

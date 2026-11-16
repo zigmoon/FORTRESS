@@ -1,0 +1,24 @@
+{
+  "name": "contact-form",
+  "title": {
+    "en": "Contact form",
+    "fr": "Formulaire de contact",
+    "es": "Formulario de contacto",
+    "de": "Kontaktformular"
+  },
+  "version": "1.1.0",
+  "author": "2.13 · zigmoon",
+  "description": {
+    "en": "A spam-resistant contact form with CSRF protection, rate limiting and an admin inbox. Submissions stay in your database.",
+    "fr": "Un formulaire de contact anti-spam avec protection CSRF, limitation de débit et boîte de réception dans l’administration. Les messages restent dans votre base.",
+    "es": "Un formulario de contacto antispam con protección CSRF, limitación de peticiones y bandeja de entrada en el panel. Los mensajes quedan en tu base de datos.",
+    "de": "Ein spam-resistentes Kontaktformular mit CSRF-Schutz, Rate-Limiting und Posteingang im Admin. Nachrichten bleiben in deiner Datenbank."
+  },
+  "entry": "Plugin.php",
+  "class": "Fortress\\Plugins\\ContactForm\\Plugin",
+  "requires": {
+    "php": ">=8.2",
+    "cms": ">=1.0"
+  },
+  "capabilities": ["hooks", "routes", "admin.pages", "database", "i18n"]
+}
