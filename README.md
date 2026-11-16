@@ -13,15 +13,15 @@
 <p align="center">
   <a href="https://github.com/zigmoon/FORTRESS/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-archive_.zip-0a66c2?style=for-the-badge&logo=github&logoColor=white" alt="Télécharger l’archive"></a>
   <a href="https://app.zigmoon.com/Fortress/demo-admin/index.html"><img src="https://img.shields.io/badge/d%C3%A9mo-panneau-0b0d10?style=for-the-badge" alt="Démo de l’administration"></a>
-  <a href="docs/DEPLOYMENT.md"><img src="https://img.shields.io/badge/documentation-d%C3%A9ploiement-4b5563?style=for-the-badge" alt="Documentation de déploiement"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/zigmoon/FORTRESS/releases/latest"><img src="https://img.shields.io/github/v/release/zigmoon/FORTRESS?style=flat-square&label=version&color=0a66c2&sort=semver" alt="Dernière version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-propri%C3%A9taire_2.13-0b0d10?style=flat-square" alt="Licence propriétaire 2.13"></a>
-  <a href="#prérequis"><img src="https://img.shields.io/badge/php-8.2_%E2%86%92_8.4-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2 à 8.4"></a>
-  <a href="#points-clés"><img src="https://img.shields.io/badge/d%C3%A9pendances-0-2ea44f?style=flat-square" alt="Zéro dépendance"></a>
+  <a href="#pr%C3%A9requis"><img src="https://img.shields.io/badge/php-8.2_%E2%86%92_8.4-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2 à 8.4"></a>
+  <a href="#points-cl%C3%A9s"><img src="https://img.shields.io/badge/d%C3%A9pendances-0-2ea44f?style=flat-square" alt="Zéro dépendance"></a>
   <a href="#langues"><img src="https://img.shields.io/badge/langues-FR_EN_ES_DE-4b5563?style=flat-square" alt="Quatre langues"></a>
+  <a href="docs/"><img src="https://img.shields.io/badge/documentation-8_chapitres-4b5563?style=flat-square" alt="Documentation"></a>
   <a href="https://github.com/zigmoon/FORTRESS/commits/main"><img src="https://img.shields.io/github/last-commit/zigmoon/FORTRESS?style=flat-square&label=dernier%20commit" alt="Dernier commit"></a>
   <a href="https://github.com/zigmoon/FORTRESS/stargazers"><img src="https://img.shields.io/github/stars/zigmoon/FORTRESS?style=flat-square&label=%C3%A9toiles" alt="Étoiles"></a>
 </p>
