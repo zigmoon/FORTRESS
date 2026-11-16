@@ -18,9 +18,9 @@
 <p align="center">
   <a href="https://github.com/zigmoon/FORTRESS/releases/latest"><img src="https://img.shields.io/github/v/release/zigmoon/FORTRESS?style=flat-square&label=version&color=0a66c2&sort=semver" alt="Dernière version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-propri%C3%A9taire_2.13-0b0d10?style=flat-square" alt="Licence propriétaire 2.13"></a>
-  <a href="#pr%C3%A9requis"><img src="https://img.shields.io/badge/php-8.2_%E2%86%92_8.4-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2 à 8.4"></a>
-  <a href="#points-cl%C3%A9s"><img src="https://img.shields.io/badge/d%C3%A9pendances-0-2ea44f?style=flat-square" alt="Zéro dépendance"></a>
-  <a href="#langues"><img src="https://img.shields.io/badge/langues-FR_EN_ES_DE-4b5563?style=flat-square" alt="Quatre langues"></a>
+  <a href="docs/DEPLOYMENT.md"><img src="https://img.shields.io/badge/php-8.2_%E2%86%92_8.4-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2 à 8.4"></a>
+  <a href="docs/SECURITY.md"><img src="https://img.shields.io/badge/d%C3%A9pendances-0-2ea44f?style=flat-square" alt="Zéro dépendance"></a>
+  <a href="app/lang/"><img src="https://img.shields.io/badge/langues-FR_EN_ES_DE-4b5563?style=flat-square" alt="Quatre langues"></a>
   <a href="docs/"><img src="https://img.shields.io/badge/documentation-8_chapitres-4b5563?style=flat-square" alt="Documentation"></a>
   <a href="https://github.com/zigmoon/FORTRESS/commits/main"><img src="https://img.shields.io/github/last-commit/zigmoon/FORTRESS?style=flat-square&label=dernier%20commit" alt="Dernier commit"></a>
   <a href="https://github.com/zigmoon/FORTRESS/stargazers"><img src="https://img.shields.io/github/stars/zigmoon/FORTRESS?style=flat-square&label=%C3%A9toiles" alt="Étoiles"></a>
@@ -684,7 +684,7 @@ Les mêmes fichiers que dans l’archive ; le lecteur public est `/documentation
   Gardez une copie de `storage/config.php` et de la base ; le mot de passe
   administrateur peut être changé avec un script en ligne de commande si
   nécessaire.
-- Licence : voir [LICENSE](LICENSE) et la section [Licence](#licence).
+- Licence : voir [LICENSE](LICENSE).
 - Éditeur : **Fortress CMS est publié par 2.13 · zigmoon.** Le crédit apparaît dans
   le pied de page public (`footer.publisher` dans `app/lang/*.php`), dans chaque
   manifeste de thème et d’extension ; le déploiement de référence est
