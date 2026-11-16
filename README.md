@@ -1,361 +1,416 @@
-# Fortress CMS
+<p align="center">
+  <img src="assets/logo-3d.svg" alt="Fortress CMS" width="150">
+</p>
 
-**The French CMS that takes security seriously.**
+<h1 align="center">Fortress CMS</h1>
 
-A dependency-free, security-first PHP content management system with native
-English, French, Spanish and German content, a first-class plugin API and a
-landing page you can ship as-is.
+<p align="center">
+  <strong>Le CMS français qui prend la sécurité au sérieux.</strong><br>
+  Système de gestion de contenu en PHP, sans dépendance tierce, installé sur votre propre serveur.<br>
+  Conçu et publié par <strong>2.13 · zigmoon</strong>.
+</p>
 
-Since **1.1** it is also AI-native: bring your own key (OpenAI, Anthropic,
-DeepSeek, OpenRouter), keep the CMS in manual mode by default, and publish
-`llms.txt` for every article — automatically.
+<p align="center">
+  <a href="https://github.com/zigmoon/FORTRESS/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-archive_.zip-0a66c2?style=for-the-badge&logo=github&logoColor=white" alt="Télécharger l’archive"></a>
+  <a href="https://app.zigmoon.com/Fortress/demo-admin/index.html"><img src="https://img.shields.io/badge/d%C3%A9mo-panneau-0b0d10?style=for-the-badge" alt="Démo de l’administration"></a>
+  <a href="docs/DEPLOYMENT.md"><img src="https://img.shields.io/badge/documentation-d%C3%A9ploiement-4b5563?style=for-the-badge" alt="Documentation de déploiement"></a>
+</p>
 
-**1.3** rebuilds the interface end to end: a white Swiss-style design with
-hairline rules, a 3D isometric mark, a downloadable release archive in the hero
-and a landing page that compares Fortress with WordPress point by point.
+<p align="center">
+  <a href="https://github.com/zigmoon/FORTRESS/releases/latest"><img src="https://img.shields.io/github/v/release/zigmoon/FORTRESS?style=flat-square&label=version&color=0a66c2&sort=semver" alt="Dernière version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-propri%C3%A9taire_2.13-0b0d10?style=flat-square" alt="Licence propriétaire 2.13"></a>
+  <a href="#prérequis"><img src="https://img.shields.io/badge/php-8.2_%E2%86%92_8.4-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2 à 8.4"></a>
+  <a href="#points-clés"><img src="https://img.shields.io/badge/d%C3%A9pendances-0-2ea44f?style=flat-square" alt="Zéro dépendance"></a>
+  <a href="#langues"><img src="https://img.shields.io/badge/langues-FR_EN_ES_DE-4b5563?style=flat-square" alt="Quatre langues"></a>
+  <a href="https://github.com/zigmoon/FORTRESS/commits/main"><img src="https://img.shields.io/github/last-commit/zigmoon/FORTRESS?style=flat-square&label=dernier%20commit" alt="Dernier commit"></a>
+  <a href="https://github.com/zigmoon/FORTRESS/stargazers"><img src="https://img.shields.io/github/stars/zigmoon/FORTRESS?style=flat-square&label=%C3%A9toiles" alt="Étoiles"></a>
+</p>
 
-**1.4** adds the two features publishers actually get audited on: a first-party,
-signed **GDPR consent** banner with archived proof of every decision, and a
-**native AI transparency** layer — a per-article ✦ mark, a generated `/ai`
-disclosure page, and the same flag published in `llms.txt`, per-article
-Markdown, JSON-LD and the footer.
+---
 
-**1.5** opens the design: a dedicated **Themes** screen with six front-office
-themes (Aurora, Editorial, Studio, Fortress, Photo, Slate) — two of them
-dark-first — four accent tints, a real **3D hero cube** rendered on canvas,
-a headline rotator, a WordPress/Joomla/Drupal comparison, designed scrollbars
-everywhere and a **Mistral** provider for the AI engine.
+Un système de gestion de contenu écrit en PHP, la sécurité d’abord, sans aucune
+dépendance tierce, avec un contenu natif en anglais, français, espagnol et
+allemand, une API d’extensions de premier ordre et une page d’accueil livrable
+telle quelle.
 
-**1.5.1** finishes the writing experience: the article body is now a **visual
-editor** — you type formatted text, bold and headings included, and the Markdown
-source is one tab away. Plugins can be **installed from the panel** (ZIP,
-installed disabled), the **live studio** advertises caps that match its real
-bitrate (30 min / 320 MB), and the panel's checkboxes, plugin states and mobile
-layouts were reworked. The CMS is published by **2.13 · zigmoon**.
+## Nouveautés par version
 
-This folder is a **standalone PHP application**. Nothing here requires Composer,
-Node.js, a build step or a third-party CDN — and no request leaves your server
-unless you configure an AI provider.
+Depuis **1.1**, il est aussi **natif pour l’IA** : vous apportez votre propre clé
+(OpenAI, Anthropic, DeepSeek, OpenRouter), le CMS reste en mode manuel par
+défaut, et `llms.txt` est publié pour chaque article — automatiquement.
 
-## Highlights
+**1.3** reconstruit l’interface de fond en comble : un design suisse blanc, des
+filets d’un pixel, une marque isométrique en 3D, une archive de version
+téléchargeable dès le héros et une page d’accueil qui compare Fortress à
+WordPress point par point.
 
-- **Runs on ordinary PHP hosting** — PHP 8.2 to 8.4, PDO, SQLite or MySQL.
-- **One-click download** — the landing page serves a ready-to-upload ZIP built
-  from the running installation, without runtime state (`/download`).
-- **Installer launches itself** at first deployment, is CSRF-protected, rate
-  limited and locks permanently after success. Each database option shows its
-  security rating before you choose.
-- **Hardened defaults** — Argon2id, optional TOTP 2FA, strict CSP with nonces,
-  CSRF tokens, session hardening, prepared statements, secure uploads, audit
-  trail and rate limiting.
-- **AI engine, manual by default** — WordPress/Drupal-style: nothing runs unless
-  you click. Studio briefs-to-draft, inline editorial assistant, headline and SEO
-  helpers, translation, provider health check, job log with token usage.
-- **Autopilot with hard caps** — a cron token drives scheduled drafts and
-  optional auto-publishing, with daily limits, per-run limits and a topic queue
-  that never repeats itself.
-- **First-class `llms.txt`** — `/llms.txt`, `/llms-full.txt`, per-language
-  indexes and one Markdown file per article, generated from published content
-  and advertised with `<link rel="alternate" type="text/markdown">`.
-- **Live studio** — record a video or a podcast straight from the article
-  editor, streamed to the server in 4-second chunks and played back with HTTP
-  range support.
-- **GDPR consent, done properly** — accept all / essential only / per-category,
-  works without JavaScript, signed cookie, decisions archived with pseudonymised
-  IP for proof, and a `data-consent` gate for third-party scripts.
-- **AI transparency** — mark any article as AI-assisted, choose whether the
-  public ✦ badge shows, and let Fortress generate the disclosure page, the
-  `llms.txt` flag and the page metadata from real data.
-- **Four languages** — full interface and demo content in EN, FR, ES and DE;
-  each page or post can have its own translated title, slug, excerpt and body.
-- **Real plugin API** — manifest validation, hooks/filters, public routes,
-  admin pages, scoped settings, storage, i18n and rate limiting. Hooks for AI,
-  LLMs and live capture are included.
-- **Versioned REST API** — Bearer keys, per-key scopes, rate limits, content and
-  media endpoints.
-- **Media library with real limits** — JPEG, PNG, WebP, GIF, PDF, MP4 and WebM
-  in one library: 10 MB for images and documents, 50 MB for video, inline
-  editing of alt text, HTTP Range for video. No thumbnails to regenerate, no
-  external service. See [docs/MEDIA.md](docs/MEDIA.md).
-- **Six themes** — Aurora, Editorial, Studio, Fortress, Photo and Slate,
-  switchable from Design → Themes. Two of them ship dark. Self-hosted fonts,
-  no CDN. Public catalogue at `/themes`.
-- **No runtime dependencies** — no `vendor/`, no `node_modules/`, no external
-  script.
+**1.4** ajoute les deux fonctions sur lesquelles les éditeurs sont réellement
+audités : une bannière de **consentement RGPD** signée et servie par le site,
+avec preuve archivée de chaque décision, et une couche de **transparence IA**
+native — une marque ✦ par article, une page de divulgation `/ai` générée, et le
+même indicateur repris dans `llms.txt`, le Markdown par article, le JSON-LD et le
+pied de page.
 
-## Requirements
+**1.5** ouvre le design : un écran **Thèmes** dédié avec six thèmes de
+front-office (Aurora, Editorial, Studio, Fortress, Photo, Slate) — deux d’entre
+eux pensés pour le sombre — quatre teintes d’accent, un vrai **cube 3D** dans le
+héros rendu en canvas, un rotateur de titres, une comparaison
+WordPress/Joomla/Drupal, des barres de défilement dessinées partout et un
+fournisseur **Mistral** pour le moteur d’IA.
 
-- PHP 8.2+ (`openssl` and `fileinfo` required; `mbstring` recommended).
-- `pdo_sqlite` (recommended) or `pdo_mysql`.
-- Apache with `mod_rewrite`/`mod_headers`, or Nginx + PHP-FPM.
-- A writable `storage/` directory.
+**1.5.1** termine l’expérience d’écriture : le corps de l’article est désormais un
+**éditeur visuel** — vous tapez du texte mis en forme, gras et titres compris, et
+la source Markdown est à un onglet. Les extensions peuvent être **installées
+depuis le panneau** (ZIP, installé désactivé), le **studio live** annonce des
+limites conformes à son débit réel (30 min / 320 Mo), et les cases à cocher, les
+états d’extension et les mises en page mobiles du panneau ont été repris. Le CMS
+est publié par **2.13 · zigmoon**.
 
-## Install, step by step
+Ce dossier est une **application PHP autonome**. Rien ici ne demande Composer,
+Node.js, une étape de compilation ou un CDN tiers — et aucune requête ne quitte
+votre serveur, sauf si vous configurez un fournisseur d’IA.
 
-Six steps, in the order you perform them. Nothing to compile, no `composer
-install`, no `npm build`: the archive you download *is* the application.
+## Points clés
 
-1. **Unpack the archive.** Upload the contents of `fortress-cms-x.y.z.zip` to
-   your web root (`public_html/`, `www/`, `htdocs/`) — or to a subfolder such as
-   `public_html/cms/`. Keep `index.php`, `install.php` and `storage/` at the
-   same level; the subfolder needs no extra configuration.
-2. **Make `storage/` writable.** This is the only permission you have to set:
+- **Tourne sur un hébergement PHP ordinaire** — PHP 8.2 à 8.4, PDO, SQLite ou
+  MySQL.
+- **Téléchargement en un clic** — la page d’accueil sert un ZIP prêt à téléverser,
+  construit depuis l’installation en cours, sans état d’exécution (`/download`).
+- **L’installeur se lance tout seul** au premier déploiement, il est protégé
+  contre le CSRF, limité en débit et se verrouille définitivement après succès.
+  Chaque option de base de données affiche sa note de sécurité avant le choix.
+- **Réglages durcis par défaut** — Argon2id, 2FA TOTP en option, CSP stricte avec
+  nonces, jetons CSRF, sessions durcies, requêtes préparées, téléversements sûrs,
+  piste d’audit et limitation de débit.
+- **Moteur d’IA, manuel par défaut** — à la manière de WordPress/Drupal : rien ne
+  s’exécute sans un clic. Studio brief-vers-brouillon, assistant éditorial en
+  ligne, aides au titre et au référencement, traduction, contrôle de santé des
+  fournisseurs, journal des tâches avec consommation de jetons.
+- **Pilote automatique avec plafonds fermes** — un jeton de cron pilote les
+  brouillons programmés et la publication automatique optionnelle, avec des
+  limites journalières, des limites par exécution et une file de sujets qui ne se
+  répète jamais.
+- **`llms.txt` de premier ordre** — `/llms.txt`, `/llms-full.txt`, des index par
+  langue et un fichier Markdown par article, générés depuis le contenu publié et
+  annoncés par `<link rel="alternate" type="text/markdown">`.
+- **Studio live** — enregistrez une vidéo ou un podcast directement depuis
+  l’éditeur d’article, envoyé au serveur par tranches de 4 secondes et relu avec
+  le support des requêtes `Range`.
+- **Consentement RGPD, fait correctement** — tout accepter / essentiels seulement
+  / par catégorie, fonctionne sans JavaScript, cookie signé, décisions archivées
+  avec IP pseudonymisée comme preuve, et une barrière `data-consent` pour les
+  scripts tiers.
+- **Transparence IA** — marquez n’importe quel article comme assisté par IA,
+  choisissez si la pastille ✦ publique s’affiche, et laissez Fortress générer la
+  page de divulgation, l’indicateur dans `llms.txt` et les métadonnées de la page
+  à partir de données réelles.
+- **Quatre langues** — interface complète et contenu de démonstration en EN, FR,
+  ES et DE ; chaque page ou article peut avoir son propre titre, slug, extrait et
+  corps traduits.
+- **Vraie API d’extensions** — validation du manifeste, hooks/filtres, routes
+  publiques, pages d’administration, réglages portés, stockage, i18n et limite de
+  débit. Les hooks pour l’IA, les LLMs et la capture live sont inclus.
+- **API REST versionnée** — clés Bearer, portées par clé, limites de débit,
+  points d’entrée pour le contenu et les médias.
+- **Médiathèque aux limites réelles** — JPEG, PNG, WebP, GIF, PDF, MP4 et WebM
+  dans une seule bibliothèque : 10 Mo pour images et documents, 50 Mo pour la
+  vidéo, édition du texte alternatif en ligne, `Range` HTTP pour la vidéo. Aucune
+  vignette à régénérer, aucun service externe. Voir [docs/MEDIA.md](docs/MEDIA.md).
+- **Six thèmes** — Aurora, Editorial, Studio, Fortress, Photo et Slate,
+  commutables depuis Design → Thèmes. Deux d’entre eux sont sombres. Polices
+  auto-hébergées, aucun CDN. Catalogue public sur `/themes`.
+- **Aucune dépendance d’exécution** — pas de `vendor/`, pas de `node_modules/`,
+  aucun script externe.
+
+## Prérequis
+
+- PHP 8.2+ (`openssl` et `fileinfo` requis ; `mbstring` recommandé).
+- `pdo_sqlite` (recommandé) ou `pdo_mysql`.
+- Apache avec `mod_rewrite`/`mod_headers`, ou Nginx + PHP-FPM.
+- Un dossier `storage/` accessible en écriture.
+
+## Installation, étape par étape
+
+Six étapes, dans l’ordre où vous les exécutez. Rien à compiler, pas de `composer
+install`, pas de `npm build` : l’archive que vous téléchargez *est* l’application.
+
+1. **Décompressez l’archive.** Téléversez le contenu de `fortress-cms-x.y.z.zip`
+   à la racine web (`public_html/`, `www/`, `htdocs/`) — ou dans un
+   sous-dossier comme `public_html/cms/`. Gardez `index.php`, `install.php` et
+   `storage/` au même niveau ; le sous-dossier ne demande aucune configuration
+   supplémentaire.
+2. **Rendez `storage/` accessible en écriture.** C’est la seule permission à
+   poser :
 
    ```bash
    chown -R www-data:www-data storage
    chmod 750 storage storage/*/
    ```
 
-   On shared hosting, set `storage/` to `755` in the file manager (or `775` when
-   the PHP user is not the owner). Nothing else needs write access.
-3. **Open the site in a browser.** `index.php` redirects itself to
-   `/install.php`. There is no config file to create by hand.
-4. **Answer the four screens.** Requirements (checked automatically), database
-   (SQLite by default — no credentials to invent; MySQL if you prefer), site
-   name and languages, administrator account. The installer writes
-   `storage/config.php` and locks itself with `storage/install.lock`.
-5. **Sign in and lock it down.** `/admin/login` with the account you just
-   created, then **Account → Two-factor** and **Settings → Security → Force
-   HTTPS**. The lock file makes `/install.php` refuse to run again.
-6. **Write, then back up.** Replace the demo pages, publish. Then copy
-   `storage/app.db`, `storage/config.php` and `storage/uploads/` — that is the
-   whole state of the site.
+   Sur un hébergement mutualisé, passez `storage/` à `755` dans le gestionnaire
+   de fichiers (ou `775` quand l’utilisateur PHP n’est pas le propriétaire). Rien
+   d’autre n’a besoin d’un accès en écriture.
+3. **Ouvrez le site dans un navigateur.** `index.php` se redirige vers
+   `/install.php`. Aucun fichier de configuration à créer à la main.
+4. **Répondez aux quatre écrans.** Prérequis (vérifiés automatiquement), base de
+   données (SQLite par défaut — aucun identifiant à inventer ; MySQL si vous
+   préférez), nom du site et langues, compte administrateur. L’installeur écrit
+   `storage/config.php` et se verrouille avec `storage/install.lock`.
+5. **Connectez-vous et verrouillez.** `/admin/login` avec le compte que vous
+   venez de créer, puis **Compte → Double authentification** et **Réglages →
+   Sécurité → Forcer HTTPS**. Le fichier de verrouillage fait refuser toute
+   nouvelle exécution à `/install.php`.
+6. **Écrivez, puis sauvegardez.** Remplacez les pages de démonstration, publiez.
+   Puis copiez `storage/app.db`, `storage/config.php` et `storage/uploads/` —
+   c’est tout l’état du site.
 
 ```text
-https://example.com/          public site + landing page
-https://example.com/admin     administration
-https://example.com/admin/ai  AI studio
-https://example.com/admin/live   live studio
-https://example.com/llms.txt  machine-readable index
-https://example.com/live      published videos and podcasts
-https://example.com/install.php   first-run installer (locks itself)
-https://example.com/demo-admin    read-only tour of the panel (fictional data)
-https://example.com/health    JSON health check
+https://example.com/             site public + page d’accueil
+https://example.com/admin        administration
+https://example.com/admin/ai     studio IA
+https://example.com/admin/live   studio live
+https://example.com/llms.txt     index lisible par les machines
+https://example.com/live         vidéos et podcasts publiés
+https://example.com/install.php  installeur de premier lancement (se verrouille)
+https://example.com/demo-admin   visite en lecture seule du panneau (données fictives)
+https://example.com/health       contrôle de santé JSON
 ```
 
-For a local check without Apache:
+Pour un essai local sans Apache :
 
 ```bash
 php -S 127.0.0.1:8099 -t . tests/router.php
 ```
 
-Full deployment notes (Apache, Nginx, TLS, cron, backups) are in
-[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+Les notes de déploiement complètes (Apache, Nginx, TLS, cron, sauvegardes) sont
+dans [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
-## Directory structure
+## Arborescence
 
 ```text
 Fortress/
-├── index.php               front controller
-├── install.php             auto-launched installer
-├── .htaccess               Apache security + rewrite rules
-├── .user.ini               PHP hardening (FPM/CGI)
+├── index.php               contrôleur frontal
+├── install.php             installeur à lancement automatique
+├── .htaccess               règles Apache : sécurité + réécriture
+├── .user.ini               durcissement PHP (FPM/CGI)
 ├── app/
-│   ├── bootstrap.php       autoloader, helpers, error handling
-│   ├── Core/               router, database, auth, security, content, plugins...
-│   ├── Controllers/        public, admin, REST API
-│   ├── views/              templates (site, admin, installer, errors)
+│   ├── bootstrap.php       autoloader, helpers, gestion des erreurs
+│   ├── Core/               routeur, base, auth, sécurité, contenu, extensions...
+│   ├── Controllers/        public, administration, API REST
+│   ├── views/              gabarits (site, administration, installeur, erreurs)
 │   ├── lang/               en.php, fr.php, es.php, de.php
 │   └── themes/             aurora/, editorial/, studio/, fortress/, photo/, slate/
-├── assets/                 CSS/JS/SVG (no CDN) + demo/ sample media
-├── plugins/                example plugins: seo-pro, contact-form
-├── docs/                   deployment, themes, media, security, plugins, REST, AI, live
-├── storage/                config, SQLite DB, uploads, sessions, logs (private)
+├── assets/                 CSS/JS/SVG (aucun CDN) + demo/ médias d’exemple
+├── plugins/                extensions d’exemple : seo-pro, contact-form
+├── docs/                   déploiement, thèmes, médias, sécurité, extensions, REST, IA, live
+├── storage/                config, base SQLite, téléversements, sessions, journaux (privé)
 ├── tools/                  export-landing.php, build-demo-media.php
-├── dist/                   generated output — never committed
-└── tests/router.php        router for the PHP built-in server
+├── dist/                   sortie générée — jamais versionnée
+└── tests/router.php        routeur pour le serveur PHP intégré
 ```
 
-## Security defaults
+## Sécurité par défaut
 
-- Passwords: Argon2id (bcrypt 12 fallback), minimum 12 characters, common
-  password checks, dummy verification for unknown accounts.
-- Sessions: `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS, strict mode, idle
-  timeout, user-agent binding, regeneration on privilege changes.
-- CSRF: per-session token on every state-changing admin form, same-origin
-  checks, API keys for stateless access.
-- Headers: nonce-based CSP without `unsafe-inline`, frame denial, `nosniff`,
-  restrictive Referrer-Policy, Permissions-Policy, COOP/CORP, HSTS on HTTPS.
-- Uploads: MIME + image validation, random names, storage outside the web root,
-  PHP delivery with `nosniff`; SVG and executable types are rejected.
-- Installer: CSRF-protected, rate limited, optional `FORTRESS_SETUP_TOKEN`, lock file
-  including the config hash.
-- Audit: sign-ins, content, media, plugins, settings and API keys are recorded.
-- AI keys: AES-256-GCM encrypted at rest, never echoed back, never sent to the
-  browser; the engine is disabled until an administrator enables it.
-- Live uploads: outside the web root, random names, per-chunk and per-session
-  caps, CSRF-token header on every chunk, MIME allow-list, 416/206 range
-  streaming.
-- Machine-readable exports: published content only, served as plain text with
-  `nosniff`, toggleable from the settings.
+- Mots de passe : Argon2id (repli bcrypt 12), 12 caractères minimum, contrôle des
+  mots de passe courants, vérification factice pour les comptes inconnus.
+- Sessions : `HttpOnly`, `SameSite=Lax`, `Secure` en HTTPS, mode strict, délai
+  d’inactivité, liaison à l’agent utilisateur, régénération aux changements de
+  privilège.
+- CSRF : jeton par session sur chaque formulaire d’administration qui modifie un
+  état, contrôles de même origine, clés d’API pour l’accès sans état.
+- En-têtes : CSP à base de nonce sans `unsafe-inline`, refus de cadrage,
+  `nosniff`, Referrer-Policy restrictive, Permissions-Policy, COOP/CORP, HSTS en
+  HTTPS.
+- Téléversements : validation MIME + image, noms aléatoires, stockage hors racine
+  web, service par PHP avec `nosniff` ; les SVG et les types exécutables sont
+  refusés.
+- Installeur : protégé contre le CSRF, limité en débit, `FORTRESS_SETUP_TOKEN` en
+  option, fichier de verrouillage incluant l’empreinte de la configuration.
+- Audit : connexions, contenus, médias, extensions, réglages et clés d’API sont
+  enregistrés.
+- Clés d’IA : chiffrées au repos en AES-256-GCM, jamais renvoyées, jamais
+  transmises au navigateur ; le moteur reste désactivé tant qu’un administrateur
+  ne l’active pas.
+- Téléversements live : hors racine web, noms aléatoires, plafonds par tranche et
+  par session, en-tête de jeton CSRF sur chaque tranche, liste blanche MIME,
+  diffusion `Range` 416/206.
+- Exports lisibles par les machines : contenu publié uniquement, servis en texte
+  brut avec `nosniff`, activables depuis les réglages.
 
-See [docs/SECURITY.md](docs/SECURITY.md) for the threat model and limitations.
+Voir [docs/SECURITY.md](docs/SECURITY.md) pour le modèle de menace et les limites.
 
-## Languages
+## Langues
 
-English is the default. The interface and the bundled demo content are fully
-translated into French, Spanish and German. Language can be switched from the
-header and is stored per session/cookie. Each content item stores one
-translation per locale, with its own slug, SEO fields and Markdown body.
+L’anglais est la langue par défaut. L’interface et le contenu de démonstration
+embarqué sont entièrement traduits en français, espagnol et allemand. La langue se
+change depuis l’en-tête et est conservée par session/cookie. Chaque élément de
+contenu stocke une traduction par langue, avec son propre slug, ses champs SEO et
+son corps Markdown.
 
-The localized landing pages are available at `/fr`, `/es` and `/de`; `/` uses
-the default language (or the visitor's selected language).
+Les pages d’accueil localisées sont disponibles sur `/fr`, `/es` et `/de` ; `/`
+utilise la langue par défaut (ou celle choisie par le visiteur).
 
-## Writing
+## Écriture
 
-The content screen is a document editor, not a form: the title is the largest
-element on the page, the permalink sits under it and follows the content type
-(`/blog/…` for an article, `/…` for a page), and the body is **editable in its
-published form**. You arrive on a page and type formatted text — no preview to
-toggle first, no syntax to learn.
+L’écran de contenu est un éditeur de document, pas un formulaire : le titre est
+l’élément le plus grand de la page, le permalien se place dessous et suit le type
+de contenu (`/blog/…` pour un article, `/…` pour une page), et le corps est
+**modifiable dans sa forme publiée**. Vous arrivez sur une page et vous tapez du
+texte mis en forme — aucun aperçu à activer, aucune syntaxe à apprendre.
 
-The body is still stored as **Markdown**: the editor renders it server-side (the
-same `Markdown::render()` the public page uses), you edit that rendering, and the
-formatted block is converted back to Markdown on submit — and 400 ms after you
-stop typing, so closing the tab never loses the last paragraph. Nothing else in
-the CMS changes: `llms.txt`, the exports, the REST API and the public renderer
-keep reading Markdown.
+Le corps reste stocké en **Markdown** : l’éditeur le rend côté serveur (le même
+`Markdown::render()` que la page publique), vous modifiez ce rendu, et le bloc mis
+en forme est reconverti en Markdown à l’envoi — et 400 ms après votre dernière
+frappe, pour que fermer l’onglet ne perde jamais le dernier paragraphe. Rien
+d’autre ne change dans le CMS : `llms.txt`, les exports, l’API REST et le moteur
+de rendu public continuent de lire du Markdown.
 
-- Toolbar: **bold**, *italic*, H2, H3, bullet list, numbered list, quote, code,
-  link — with Ctrl/⌘ + B, I, K.
-- The **Markdown** segment is a second view of the same field, for the cases
-  where the source matters (a table to adjust by hand). Switching back re-renders
-  through the server, so the block always matches what will be published.
-- Paste is inserted as plain text: the editor's vocabulary is small, and unknown
-  markup would be flattened on save anyway.
-- A character and word count sits in the toolbar; each language tab shows whether
-  its translation is `Traduit`, `Incomplet` or `Vide`.
+- Barre d’outils : **gras**, *italique*, H2, H3, liste à puces, liste numérotée,
+  citation, code, lien — avec Ctrl/⌘ + B, I, K.
+- Le segment **Markdown** est une seconde vue du même champ, pour les cas où la
+  source compte (un tableau à ajuster à la main). Le retour réaffiche via le
+  serveur, donc le bloc correspond toujours à ce qui sera publié.
+- Le collage est inséré en texte brut : le vocabulaire de l’éditeur est restreint,
+  et un balisage inconnu serait aplati à l’enregistrement de toute façon.
+- Un compteur de caractères et de mots figure dans la barre d’outils ; chaque
+  onglet de langue indique si sa traduction est `Traduit`, `Incomplet` ou `Vide`.
 
-Above the editor, each language is a tab with its **state**: `Traduit` (solid
-dot), `Incomplet` (half dot) or `Vide` (hollow dot). A translation row can exist
-and say nothing, so the state is computed from the title and the body, and the
-same marker is used in the content list.
+Au-dessus de l’éditeur, chaque langue est un onglet avec son **état** : `Traduit`
+(point plein), `Incomplet` (demi-point) ou `Vide` (point creux). Une ligne de
+traduction peut exister sans rien dire, donc l’état est calculé depuis le titre et
+le corps, et le même marqueur sert dans la liste des contenus.
 
-## Themes and tints
+## Thèmes et teintes
 
-Six front-office themes ship by default, selectable from **Design → Themes**
-(`/admin/themes`) or **Settings → Appearance**:
+Six thèmes de front-office sont livrés par défaut, sélectionnables depuis
+**Design → Thèmes** (`/admin/themes`) ou **Réglages → Apparence** :
 
-| Theme | Default scheme | Structure |
+| Thème | Schéma par défaut | Structure |
 | --- | --- | --- |
-| Aurora | Light | The default: white ground, hairline grid, even rhythm. |
-| Editorial | Light | Long-form: narrow measure, heavier rules, drop cap. |
-| Studio | Light | SuperPrint-inspired: large display type, bento grids, tinted meta band, sticky chrome. |
-| Fortress | Light | The house look: centred hero, numbered hairline table, inverted footer band. |
-| Photo | **Dark** | Gallery-first: full-frame photographs, mono captions, almost no chrome. |
-| Slate | **Dark** | Monochrome and quiet: flat rows, thin rules, no covers. |
+| Aurora | Clair | Le défaut : fond blanc, grille de filets, rythme régulier. |
+| Editorial | Clair | Texte long : colonne étroite, filets plus épais, lettrine. |
+| Studio | Clair | Inspiré de SuperPrint : grande typo d’affichage, grilles bento, bandeau de métadonnées teinté, chrome collant. |
+| Fortress | Clair | Le style maison : héros centré, tableau numéroté à filets, bandeau de pied inversé. |
+| Photo | **Sombre** | Galerie d’abord : photographies pleine page, légendes en mono, presque aucun chrome. |
+| Slate | **Sombre** | Monochrome et silencieux : lignes plates, filets fins, aucune couverture. |
 
-Every theme is drawn from tokens, so it renders correctly in **both** schemes. A
-theme declares the scheme it ships in its `theme.json` (`"scheme": "dark"`); that
-scheme is what the public site uses, and the demo frames add a light/dark toggle
-(`/demo/{theme}?scheme=light|dark`) so the other side can be checked without
-changing the site. The landing page always stays on the light scheme.
+Chaque thème est dessiné à partir de jetons, donc il s’affiche correctement dans
+les **deux** schémas. Un thème déclare son schéma dans son `theme.json`
+(`"scheme": "dark"`) ; c’est ce schéma qu’utilise le site public, et les cadres de
+démonstration ajoutent un sélecteur clair/sombre
+(`/demo/{theme}?scheme=light|dark`) pour vérifier l’autre côté sans changer le
+site. La page d’accueil reste toujours en schéma clair.
 
-The **tint** is the only colour on the site: `azure` (`#0a66ff`), `ink`
-(monochrome), `emerald` or `violet`. It is applied as a class on `<body>`
-(`tint-azure` …), so nothing is inlined and the strict CSP still holds; the same
-class colours the back office. Themes stay black and white — they only own
-layout and rhythm.
+La **teinte** est la seule couleur du site : `azure` (`#0a66ff`), `ink`
+(monochrome), `emerald` ou `violet`. Elle s’applique en classe sur `<body>`
+(`tint-azure` …), donc rien n’est en ligne et la CSP stricte tient toujours ; la
+même classe colore le panneau d’administration. Les thèmes restent en noir et
+blanc — ils ne possèdent que la mise en page et le rythme.
 
-Themes live in `app/themes/{name}` with a `theme.json` and a `theme.css`.
-`theme.json` may declare `"scheme": "dark"` so the theme ships dark; omit it for
-light. `theme.css` may define tokens and override any selector; templates can be
-overridden by adding `views/{template}.php` in the theme directory. The full
-authoring guide is [docs/THEMES.md](docs/THEMES.md), and the public catalogue is
-served at `/themes`.
+Les thèmes vivent dans `app/themes/{name}` avec un `theme.json` et un
+`theme.css`. `theme.json` peut déclarer `"scheme": "dark"` pour un thème sombre ;
+omettez-le pour le clair. `theme.css` peut définir des jetons et surcharger
+n’importe quel sélecteur ; les gabarits peuvent être surchargés en ajoutant
+`views/{template}.php` dans le dossier du thème. Le guide complet d’écriture est
+[docs/THEMES.md](docs/THEMES.md), et le catalogue public est servi sur `/themes`.
 
-### Icons
+### Icônes
 
-The mark is black and white only — the accent belongs to the page, not to the
-tab. `assets/` carries every format a browser or an operating system asks for:
-`favicon.svg`, `favicon.ico` (16/32/48), `favicon-32.png`,
-`apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` and
-`site.webmanifest`. Every layout includes `app/views/_icons.php`; `/favicon.ico`
-redirects to `assets/favicon.ico` for clients that ask the root.
+La marque est en noir et blanc uniquement — l’accent appartient à la page, pas à
+l’onglet. `assets/` porte tous les formats qu’un navigateur ou un système
+demande : `favicon.svg`, `favicon.ico` (16/32/48), `favicon-32.png`,
+`apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` et
+`site.webmanifest`. Chaque gabarit inclut `app/views/_icons.php` ; `/favicon.ico`
+redirige vers `assets/favicon.ico` pour les clients qui interrogent la racine.
 
-## Panel demo
+## Démo du panneau
 
-`/demo-admin` is the real administration panel, served against a throwaway
-SQLite database filled with fictional content. It exists so the landing page can
-say "look at the panel" instead of showing a screenshot.
+`/demo-admin` est le vrai panneau d’administration, servi sur une base SQLite
+jetable remplie de contenu fictif. Il existe pour que la page d’accueil puisse
+dire « regardez le panneau » au lieu d’afficher une capture d’écran.
 
-- Same routes, controllers and templates as `/admin` — only the path prefix and
-  the database differ.
-- `GET`/`HEAD` only: every other method answers `405` before routing.
-- The connection is opened with `PRAGMA query_only = ON`, so even a bug in a
-  display path cannot write.
-- The database lives in `storage/cache/demo/`, is rebuilt when the CMS version
-  changes, and is never read by any other route.
-- Rate limited per IP, indexed under `noindex`, and always shows a banner saying
-  the data is fictional.
-- The sample files the demo library shows are served from `/demo-media/{id}/{name}`
-  (the seven files in `assets/demo/`), never from the site's own uploads.
-- The editor preview is the single POST accepted in the demo: it renders Markdown
-  to HTML and touches nothing. Every other write answers `405`, and the panel
-  says so when you press a button.
-- Turn it off with `'admin_demo' => false` in the `security` block of
-  `storage/config.php`; the landing page then loses its "Ouvrir la démo" button
-  and `/demo-admin` answers `404`.
+- Mêmes routes, contrôleurs et gabarits que `/admin` — seuls le préfixe de chemin
+  et la base de données diffèrent.
+- `GET`/`HEAD` seulement : toute autre méthode répond `405` avant le routage.
+- La connexion est ouverte avec `PRAGMA query_only = ON`, donc même un défaut
+  dans un chemin d’affichage ne peut pas écrire.
+- La base vit dans `storage/cache/demo/`, est reconstruite quand la version du CMS
+  change, et n’est jamais lue par une autre route.
+- Limitée en débit par IP, indexée en `noindex`, et affiche toujours un bandeau
+  disant que les données sont fictives.
+- Les fichiers d’exemple de la médiathèque de démonstration sont servis depuis
+  `/demo-media/{id}/{name}` (les sept fichiers de `assets/demo/`), jamais depuis
+  les téléversements du site.
+- L’aperçu de l’éditeur est le seul POST accepté dans la démo : il rend du
+  Markdown en HTML et ne touche à rien. Toute autre écriture répond `405`, et le
+  panneau le dit quand vous pressez un bouton.
+- Désactivez-la avec `'admin_demo' => false` dans le bloc `security` de
+  `storage/config.php` ; la page d’accueil perd alors son bouton « Ouvrir la
+  démo » et `/demo-admin` répond `404`.
 
-## Public site pages
+## Pages publiques
 
-The landing site is part of the CMS, not a separate build:
+Le site d’accueil fait partie du CMS, ce n’est pas une compilation séparée :
 
-| Route | What it is |
+| Route | Ce que c’est |
 | --- | --- |
-| `/` `/fr` `/en` `/es` `/de` | Landing page, one per locale |
-| `/download` | Download page: current version, requirements, checksum, version history |
-| `/download/{file}` | The archive itself, built from the running installation |
-| `/themes` | Catalogue of the six shipped themes |
-| `/extensions` | Catalogue of the shipped plugins and the hook list |
-| `/documentation` | The docs/ Markdown, rendered; one page per chapter at `/documentation/{slug}` |
-| `/demo-admin` | Read-only panel demo |
-| `/demo/{theme}` | Live theme preview, framed by the landing page |
+| `/` `/fr` `/en` `/es` `/de` | Page d’accueil, une par langue |
+| `/download` | Page de téléchargement : version en cours, prérequis, empreinte, historique |
+| `/download/{file}` | L’archive elle-même, construite depuis l’installation en cours |
+| `/themes` | Catalogue des six thèmes livrés |
+| `/extensions` | Catalogue des extensions livrées et liste des hooks |
+| `/documentation` | Les Markdown de docs/, rendus ; une page par chapitre sur `/documentation/{slug}` |
+| `/demo-admin` | Démonstration du panneau en lecture seule |
+| `/demo/{theme}` | Aperçu de thème en direct, cadré par la page d’accueil |
 
-`/extensions` and `/documentation` are named that way on purpose: the web server
-denies `/plugins/` and `/docs/` wholesale (they are private directories), so a
-public page can never live there.
+`/extensions` et `/documentation` portent volontairement ces noms : le serveur web
+refuse `/plugins/` et `/docs/` en bloc (ce sont des dossiers privés), donc une
+page publique ne peut jamais y vivre.
 
-**Fortress is download-only.** Nothing in the public site offers to publish
-content, sign up or connect an account: you download the archive, install it on
-your own server, and that installation is yours. Themes and plugins are the
-commercial surface — designed and sold by 213, then installed by you.
+**Fortress se télécharge uniquement.** Rien dans le site public ne propose de
+publier du contenu, de s’inscrire ou de connecter un compte : vous téléchargez
+l’archive, vous l’installez sur votre serveur, et cette installation est la vôtre.
+Les thèmes et les extensions sont la surface commerciale — conçus et vendus par
+2.13, puis installés par vous.
 
-## Plugins
+## Extensions
 
-Two examples are included and disabled by default:
+Deux exemples sont inclus et désactivés par défaut :
 
-- `seo-pro` — social metadata, default share image, optional organization
-  JSON-LD, and an admin settings page.
-- `contact-form` — CSRF-protected, rate-limited contact form with a database
-  inbox in the admin panel.
+- `seo-pro` — métadonnées sociales, image de partage par défaut, JSON-LD
+  d’organisation en option, et une page de réglages dans l’administration.
+- `contact-form` — formulaire de contact protégé contre le CSRF et limité en
+  débit, avec une boîte de réception en base dans le panneau.
 
-Enable them in **Admin → Plugins**, where a card shows at a glance whether a
-plugin is **Actif** (accent badge and rule) or **Inactif**.
+Activez-les dans **Administration → Extensions**, où une carte indique d’un coup
+d’œil si une extension est **Active** (pastille d’accent et filet) ou **Inactive**.
 
-### Installing a plugin
+### Installer une extension
 
-Same screen, top card: drop a ZIP and press **Installer**. The archive contains
-one folder with `plugin.json` and its entry file — the layout of the folder it
-becomes. The installer:
+Même écran, carte du haut : déposez un ZIP et pressez **Installer**. L’archive
+contient un dossier avec `plugin.json` et son fichier d’entrée — la disposition du
+dossier qu’elle devient. L’installeur :
 
-- accepts `.zip` only, 10 MB maximum, and reads it with the bundled reader (no
-  `ext-zip` needed);
-- refuses absolute paths, `..`, backslashes, refused extensions (`.phtml`,
-  `.phar`, `.htaccess`…) and archives with too many entries or an absurd
-  uncompressed size;
-- requires a valid manifest — `name`, `version`, `entry`, `class`, `title`, the
-  entry file present in the archive, PHP and CMS constraints satisfied;
-- **never overwrites** an existing plugin, and installs the new one **disabled**:
-  the code is on disk, nothing is loaded until you click Activer;
-- writes an `plugin.installed` audit entry with the version and file count.
+- n’accepte que `.zip`, 10 Mo maximum, et le lit avec le lecteur embarqué (pas
+  besoin de `ext-zip`) ;
+- refuse les chemins absolus, `..`, les antislashs, les extensions refusées
+  (`.phtml`, `.phar`, `.htaccess`…) et les archives au nombre d’entrées trop
+  élevé ou à la taille décompressée absurde ;
+- exige un manifeste valide — `name`, `version`, `entry`, `class`, `title`, le
+  fichier d’entrée présent dans l’archive, les contraintes PHP et CMS satisfaites ;
+- **n’écrase jamais** une extension existante, et installe la nouvelle
+  **désactivée** : le code est sur le disque, rien n’est chargé avant votre clic
+  sur Activer ;
+- écrit une entrée d’audit `plugin.installed` avec la version et le nombre de
+  fichiers.
 
-A plugin is PHP code running with every privilege of the CMS. The installer is a
-gate, not a sandbox: only install archives you wrote or have read. Turn the
-feature off with `'plugin_upload' => false` in the `security` block of
-`storage/config.php`; the panel then explains how to install from disk instead.
+Une extension est du code PHP qui s’exécute avec tous les privilèges du CMS.
+L’installeur est une barrière, pas un bac à sable : n’installez que des archives
+que vous avez écrites ou lues. Désactivez la fonction avec `'plugin_upload' =>
+false` dans le bloc `security` de `storage/config.php` ; le panneau explique alors
+comment installer depuis le disque.
 
-Read the full contract in [docs/PLUGIN-API.md](docs/PLUGIN-API.md).
+Lisez le contrat complet dans [docs/PLUGIN-API.md](docs/PLUGIN-API.md).
 
 ```php
 public function register(PluginApi $api): void
@@ -365,252 +420,306 @@ public function register(PluginApi $api): void
 }
 ```
 
-Plugins are trusted PHP code, not sandboxed. Review source before enabling.
+Les extensions sont du code PHP de confiance, pas isolé. Relisez la source avant
+de les activer.
 
-## REST API
+## API REST
 
-Create a scoped key in **Admin → API keys**, then:
+Créez une clé à portée limitée dans **Administration → Clés d’API**, puis :
 
 ```bash
 curl -H "Authorization: Bearer fortress_..." \
   https://example.com/api/v1/content?status=published
 ```
 
-Endpoints: content (list/read/create/update/delete), media (list/upload/delete),
-plugins and locales, plus a public health check. See
-[docs/REST-API.md](docs/REST-API.md).
+Points d’entrée : contenu (liste/lecture/création/mise à jour/suppression),
+médias (liste/téléversement/suppression), extensions et langues, plus un contrôle
+de santé public. Voir [docs/REST-API.md](docs/REST-API.md).
 
-## AI engine
+## Moteur d’IA
 
-The engine is **off after installation**. Turn it on in **Settings → AI**:
+Le moteur est **éteint après l’installation**. Allumez-le dans **Réglages → IA** :
 
-1. Paste a key for OpenAI, Anthropic (Claude), DeepSeek or OpenRouter.
-2. Pick a model (a sane default is pre-filled) and run **Test provider**.
-3. Choose the automation mode — `manual` (default), `assist` or `auto`.
+1. Collez une clé pour OpenAI, Anthropic (Claude), DeepSeek, OpenRouter ou
+   Mistral.
+2. Choisissez un modèle (un défaut raisonnable est prérempli) et lancez **Tester
+   le fournisseur**.
+3. Choisissez le mode d’automatisation — `manual` (défaut), `assist` ou `auto`.
 
-Then use **AI studio** to turn a brief into a draft, or the **AI** tab of the
-content editor to improve, extend, outline, excerpt, optimise or translate the
-article you are writing. Every generated draft is marked `ai_generated` and
-stays a draft until you publish it.
+Utilisez ensuite le **studio IA** pour transformer un brief en brouillon, ou
+l’onglet **IA** de l’éditeur de contenu pour améliorer, étendre, structurer,
+extraire, optimiser ou traduire l’article que vous écrivez. Chaque brouillon
+généré est marqué `ai_generated` et reste un brouillon jusqu’à sa publication.
 
-Autopilot is capped by `ai_max_per_day` and `ai_autopilot_per_run`, consumes each
-queued topic once, and is triggered by the token-gated `/cron/ai` endpoint.
+Le pilote automatique est plafonné par `ai_max_per_day` et
+`ai_autopilot_per_run`, consomme chaque sujet en file une seule fois, et se
+déclenche par le point d’entrée `/cron/ai` protégé par jeton.
 
-Full reference: [docs/AI.md](docs/AI.md).
+Référence complète : [docs/AI.md](docs/AI.md).
 
-## AI transparency
+## Transparence IA
 
-Fortress is the first CMS that treats "was this written by a machine?" as
-structured data instead of a footnote:
+Fortress est le premier CMS qui traite la question « ceci a-t-il été écrit par une
+machine ? » comme une donnée structurée et non comme une note de bas de page :
 
-| Where | What is published |
+| Où | Ce qui est publié |
 | --- | --- |
-| Article page | `✦ AI-assisted` badge in the metadata, plus a disclosure note in `full` mode |
-| Footer | *"AI-assisted content on this site: 1 of 6 published items"* — or a plain "no AI content" statement |
-| `/ai` | Generated disclosure page: counts, share, engine state, and an item-by-item register |
-| JSON-LD | `additionalProperty: ai-assisted` + `usageInfo` pointing at `/ai` |
-| `llms.txt` | `(AI-assisted)` next to the link, and an explicit disclosure line |
-| `/llms/{slug}.md` | `- Origin: AI-assisted draft…` and `- AI disclosure:` |
+| Page d’article | Pastille `✦ Assisté par IA` dans les métadonnées, plus une note de divulgation en mode `full` |
+| Pied de page | *« Contenus assistés par IA sur ce site : 1 sur 6 éléments publiés »* — ou une mention franche « aucun contenu IA » |
+| `/ai` | Page de divulgation générée : décomptes, part, état du moteur et registre élément par élément |
+| JSON-LD | `additionalProperty: ai-assisted` + `usageInfo` pointant vers `/ai` |
+| `llms.txt` | `(Assisté par IA)` à côté du lien, et une ligne de divulgation explicite |
+| `/llms/{slug}.md` | `- Origine : brouillon assisté par IA…` et `- Divulgation IA :` |
 
-Two settings control it: **AI disclosure** (`off` / `badge` / `full`, site-wide)
-and, per item, two switches in the editor's **AI** tab — *AI draft* and *Show the
-✦ AI mark on the article*. Any AI action in the editor turns both on
-automatically. The second switch is a presentation choice: hiding the badge on a
-single article never removes it from the `/ai` register, so disclosure cannot be
-switched off by layout.
+Deux réglages la pilotent : **Divulgation IA** (`off` / `badge` / `full`, à
+l’échelle du site) et, par élément, deux interrupteurs dans l’onglet **IA** de
+l’éditeur — *Brouillon IA* et *Afficher la marque ✦ sur l’article*. Toute action
+IA dans l’éditeur active les deux automatiquement. Le second interrupteur relève
+de la présentation : masquer la pastille sur un article ne la retire jamais du
+registre `/ai`, donc la divulgation ne peut pas être éteinte par la mise en page.
 
-## GDPR consent
+## Consentement RGPD
 
-Consent is first-party and self-contained:
+Le consentement est servi par le site et autonome :
 
-- **Banner** with *Accept all*, *Essential only* and *Customise* (per-category
-  switches). The two main buttons are real form posts, so consent works with
-  JavaScript disabled; `assets/consent.js` upgrades it to a `fetch` call and a
-  native `<dialog>`.
-- **Signed cookie** (`fortress_consent`, HttpOnly, SameSite=Lax, 180 days) —
-  HMAC-signed with the application key, unreadable and unforgeable from the
-  browser, and invalidated automatically when you bump the policy version.
-- **Proof of consent** in `consent_log`: timestamp, policy version, categories,
-  action, pseudonymised IP (HMAC) and user agent. The admin card shows recorded
-  decisions, accept-all vs essential-only, and the last decision.
-- **Script gating for plugins** — emit
-  `<script type="text/plain" data-consent="analytics">…</script>` and the script
-  only executes once that category is granted. In PHP:
-  `window.FortressConsent.allows('analytics')` for runtime checks.
+- **Bannière** avec *Tout accepter*, *Essentiels seulement* et *Personnaliser*
+  (interrupteurs par catégorie). Les deux boutons principaux sont de vrais envois
+  de formulaire, donc le consentement fonctionne sans JavaScript ;
+  `assets/consent.js` l’améliore en appel `fetch` et en `<dialog>` natif.
+- **Cookie signé** (`fortress_consent`, HttpOnly, SameSite=Lax, 180 jours) — signé
+  en HMAC avec la clé de l’application, illisible et non falsifiable depuis le
+  navigateur, et invalidé automatiquement quand vous incrémentez la version de la
+  politique.
+- **Preuve de consentement** dans `consent_log` : horodatage, version de la
+  politique, catégories, action, IP pseudonymisée (HMAC) et agent utilisateur. La
+  carte d’administration affiche les décisions enregistrées, tout-accepter vs
+  essentiels-seulement, et la dernière décision.
+- **Barrière de scripts pour les extensions** — émettez
+  `<script type="text/plain" data-consent="analytics">…</script>` et le script ne
+  s’exécute qu’une fois la catégorie accordée. En PHP :
+  `window.FortressConsent.allows('analytics')` pour les contrôles à l’exécution.
 
-Configure it in **Settings → Privacy & consent**: enable/disable, policy version,
-privacy page slug, and which categories are offered.
+Configurez-la dans **Réglages → Confidentialité et consentement** :
+activation/désactivation, version de la politique, slug de la page de
+confidentialité, et les catégories proposées.
 
-## Download endpoint
+## Point de téléchargement
 
-The install you are running can package itself:
+L’installation que vous exploitez peut se mettre en paquet elle-même :
 
 ```text
-/download                        → the download page (version, requirements, history)
-/download/fortress-cms-1.5.1.zip → the archive itself (attachment); other names 404
+/download                        → la page de téléchargement (version, prérequis, historique)
+/download/fortress-cms-1.5.1.zip → l’archive elle-même (pièce jointe) ; les autres noms → 404
 ```
 
-The archive is built on demand by `Core\Release` (a hand-written ZIP writer, no
-`ext-zip` required), cached in `storage/cache/release/`, rebuilt whenever a source
-file changes, and **never contains runtime state**: `storage/` contributes its
-`.htaccess` and the empty working directories only. Download is rate limited to
-20 requests per hour per IP. `GET /download` never serves the file: it is a page,
-so a crawler indexing it does not download 1.2 MB.
+L’archive est construite à la demande par `Core\Release` (un écrivain ZIP écrit à
+la main, sans `ext-zip`), mise en cache dans `storage/cache/release/`,
+reconstruite dès qu’un fichier source change, et **ne contient jamais d’état
+d’exécution** : `storage/` n’apporte que son `.htaccess` et les dossiers de
+travail vides. Le téléchargement est limité à 20 requêtes par heure et par IP.
+`GET /download` ne sert jamais le fichier : c’est une page, donc un robot qui
+l’indexe ne télécharge pas 1,2 Mo.
 
-## Static landing export
+## Export statique de la page d’accueil
 
-The landing page can also ship without PHP at all — useful when the CMS lives
-on one host and the marketing page on another, or when a shared host has no PHP
-runtime. One command renders every locale and writes an upload-ready folder:
+La page d’accueil peut aussi se livrer sans PHP du tout — utile quand le CMS vit
+sur un hôte et la page marketing sur un autre, ou quand un hébergement mutualisé
+n’a pas de PHP. Une commande rend chaque langue et écrit un dossier prêt à
+téléverser :
 
 ```bash
 php tools/export-landing.php --domain=https://app.zigmoon.com --base=/Fortress
 ```
 
-It produces `dist/landing-web/`: `index.html` in French at the root, `en/`,
-`es/` and `de/`, the assets (CSS, JS, self-hosted fonts), the active
-`theme.css`, the release archive the download buttons point at, a `404.html`,
-an Apache `.htaccess` and a French `README-DEPLOIEMENT.md` with the upload
-steps. All links are relative, so the folder works at the root of a domain or
-in a sub-directory, and it opens straight from disk.
+Elle produit `dist/landing-web/` : `index.html` en français à la racine, `en/`,
+`es/` et `de/`, les ressources (CSS, JS, polices auto-hébergées), le `theme.css`
+actif, l’archive que visent les boutons de téléchargement, un `404.html`, un
+`.htaccess` Apache et un `README-DEPLOIEMENT.md` en français avec les étapes de
+téléversement. Tous les liens sont relatifs, donc le dossier fonctionne à la
+racine d’un domaine comme dans un sous-dossier, et il s’ouvre directement depuis
+le disque.
 
-The live theme demos survive the trip: `/demo/{theme}` is pre-rendered into
-`demo/{theme}-{locale}-{scheme}.html` (6 themes × 4 locales × light/dark), and
-`showcase.js` frames those files when the shell carries `data-demo-static`.
-Everything else is adapted on the way out: the navigation and footer link to
-in-page sections instead of CMS routes, the consent banner and the admin links
-are removed, and `/download` becomes the archive file next to the page. The CMS
-itself is untouched — `dist/` is a build output and is git-ignored.
+Les démonstrations de thème survivent au voyage : `/demo/{theme}` est pré-rendu
+dans `demo/{theme}-{locale}-{scheme}.html` (6 thèmes × 4 langues × clair/sombre),
+et `showcase.js` cadre ces fichiers quand la coquille porte `data-demo-static`.
+Tout le reste est adapté au passage : la navigation et le pied de page renvoient
+vers des sections de la page au lieu des routes du CMS, la bannière de
+consentement et les liens d’administration sont retirés, et `/download` devient le
+fichier d’archive à côté de la page. Le CMS lui-même est intact — `dist/` est une
+sortie de compilation, ignorée par git.
 
-## LLMs.txt
+## llms.txt
 
-Fortress CMS publishes a machine-readable view of the site, regenerated on every
-request from published content only:
+Fortress CMS publie une vue lisible par les machines du site, régénérée à chaque
+requête depuis le contenu publié uniquement :
 
 ```text
-/llms.txt                     index of pages and articles (default locale)
-/llms-full.txt                full Markdown corpus
-/llms/{en|fr|es|de}.txt       index per language
-/llms/{slug}.md               one article as Markdown, in its own language
+/llms.txt                     index des pages et des articles (langue par défaut)
+/llms-full.txt                corpus Markdown complet
+/llms/{en|fr|es|de}.txt       index par langue
+/llms/{slug}.md               un article en Markdown, dans sa langue
 ```
 
-Article pages advertise their Markdown twin with
-`<link rel="alternate" type="text/markdown">`, and `robots.txt` points crawlers
-at the index. Disable the whole surface in **Settings → LLMs.txt** if you would
-rather not publish it.
+Les pages d’article annoncent leur jumeau Markdown avec
+`<link rel="alternate" type="text/markdown">`, et `robots.txt` oriente les robots
+vers l’index. Désactivez toute cette surface dans **Réglages → LLMs.txt** si vous
+préférez ne pas la publier.
 
-## Live studio
+## Studio live
 
-Enable **Settings → Live**, then open the **Live** tab of any article (or
-`/admin/live`). The recorder captures video or audio in the browser, uploads it
-in 4-second chunks to `storage/live/` (outside the web root) and streams it back
-through PHP with `Range` support.
+Activez **Réglages → Live**, puis ouvrez l’onglet **Live** d’un article (ou
+`/admin/live`). L’enregistreur capture la vidéo ou l’audio dans le navigateur, la
+téléverse par tranches de 4 secondes vers `storage/live/` (hors racine web) et la
+diffuse en retour via PHP avec le support de `Range`.
 
-- Works over HTTPS or `localhost` — MediaRecorder requires a secure context.
-- Caps: `live_max_minutes` (30) and `live_max_mb` (320), enforced server side.
-  At the encoder's 1.2 Mbit/s + 128 kbit/s, a minute of video weighs ~10 MB, so
-  the two defaults match (~300 MB for 30 min); the panel warns when they don't.
-- Draft takes are private; published takes appear at `/live` and inside the
-  linked article.
+- Fonctionne en HTTPS ou sur `localhost` — MediaRecorder exige un contexte sûr.
+- Plafonds : `live_max_minutes` (30) et `live_max_mb` (320), appliqués côté
+  serveur. Au débit de l’encodeur (1,2 Mbit/s + 128 kbit/s), une minute de vidéo
+  pèse ~10 Mo, donc les deux valeurs par défaut se correspondent (~300 Mo pour
+  30 min) ; le panneau prévient quand ce n’est pas le cas.
+- Les prises en brouillon restent privées ; les prises publiées apparaissent sur
+  `/live` et dans l’article lié.
 
-Full reference: [docs/LIVE.md](docs/LIVE.md).
+Référence complète : [docs/LIVE.md](docs/LIVE.md).
 
-## Local demo
+## Démo locale
 
 ```bash
 php -S 127.0.0.1:8099 -t . tests/router.php
 ```
 
-Open <http://127.0.0.1:8099>. The installer runs on the first request; keep
-`127.0.0.1` (not a LAN IP) so the Live studio can access the camera.
+Ouvrez <http://127.0.0.1:8099>. L’installeur s’exécute à la première requête ;
+gardez `127.0.0.1` (pas une IP du réseau local) pour que le studio live puisse
+accéder à la caméra.
 
-### Resetting to a fresh install
+### Revenir à une installation neuve
 
-Delete the runtime state and reload the site — the installer starts again:
+Supprimez l’état d’exécution et rechargez le site — l’installeur repart :
 
 ```bash
 rm -f storage/config.php storage/install.lock storage/app.db
 rm -rf storage/uploads/* storage/live/* storage/sessions/* storage/logs/*
 ```
 
-`storage/` is the only directory that holds state; everything else can be
-replaced by uploading the release again.
+`storage/` est le seul dossier qui porte un état ; tout le reste peut être
+remplacé en téléversant à nouveau l’archive.
 
-## Development checks
+## Vérifications de développement
 
 ```bash
-# Syntax check every PHP file
+# Contrôle de syntaxe de chaque fichier PHP
 find . -name '*.php' -print0 | xargs -0 -n1 php -l
 
-# Serve locally with the bundled router
+# Service local avec le routeur embarqué
 php -S 127.0.0.1:8099 -t . tests/router.php
 ```
 
-The bundled router blocks `app/`, `storage/`, `plugins/`, `docs/`, `tests/` and
-sensitive extensions, and sends unknown paths to `index.php`—the same behaviour
-as the Apache rules.
+Le routeur embarqué bloque `app/`, `storage/`, `plugins/`, `docs/`, `tests/` et
+les extensions sensibles, et envoie les chemins inconnus à `index.php` — le même
+comportement que les règles Apache.
 
-## Design language
+## Langage de design
 
-The interface is a Swiss-style system, not a theme on top of a framework:
+L’interface est un système de style suisse, pas un thème posé sur un framework :
 
-- **Ground** — white `#fff` and soft grey `#f6f7f9` (administration), ink
-  `#0b0d10` for text, one accent: LinkedIn-style tech blue `#0a66c2` for links,
-  active state and the download action.
-- **Grid** — square modules (`border-radius: 2px`) separated by 1px hairlines;
-  page headers use a 2px ink rule. No gradients on content, no glass, no glow.
-- **Type** — Space Grotesk for display, Inter for text, JetBrains Mono for
-  labels, numbers and identifiers. Labels are uppercase mono with wide tracking;
-  body copy stays short.
-- **Visuals over text** — the landing page carries a 3D isometric mark, a live
-  download card and three CSS mockups instead of paragraphs.
-- **Motion** — 150 ms colour transitions, a headline rotator in the hero, and a
-  real **3D cube** (canvas, perspective projection, per-face lighting, pointer
-  rotation and drag) that replaces the flat mark as soon as it can render.
-  `prefers-reduced-motion` freezes all of it.
-- **Scrollbars** — slim, rounded and tinted on hover, on the public site, in the
-  installer and in every back-office panel, table and dialog.
-- **Fonts** — self-hosted in `assets/fonts/` (Space Grotesk, Inter, JetBrains
-  Mono, 199 KB total), declared in `assets/fonts.css`. No Google Fonts, no CDN.
+- **Fond** — blanc `#fff` et gris doux `#f6f7f9` (administration), encre
+  `#0b0d10` pour le texte, un seul accent : le bleu technique `#0a66c2` pour les
+  liens, l’état actif et l’action de téléchargement.
+- **Grille** — modules carrés (`border-radius: 2px`) séparés par des filets d’un
+  pixel ; les en-têtes de page portent un filet d’encre de 2 px. Aucun dégradé sur
+  le contenu, aucun verre, aucun halo.
+- **Typographie** — Space Grotesk pour l’affichage, Inter pour le texte, JetBrains
+  Mono pour les libellés, les nombres et les identifiants. Les libellés sont en
+  mono capitales très espacé ; le corps de texte reste court.
+- **Du visuel plutôt que du texte** — la page d’accueil porte une marque
+  isométrique en 3D, une carte de téléchargement en direct et trois maquettes CSS
+  au lieu de paragraphes.
+- **Mouvement** — transitions de couleur de 150 ms, un rotateur de titres dans le
+  héros, et un vrai **cube 3D** (canvas, projection perspective, éclairage par
+  face, rotation au pointeur et au glisser) qui remplace la marque plate dès qu’il
+  peut être rendu. `prefers-reduced-motion` gèle tout.
+- **Barres de défilement** — fines, arrondies et teintées au survol, sur le site
+  public, dans l’installeur et dans chaque panneau, tableau et boîte de dialogue
+  de l’administration.
+- **Polices** — auto-hébergées dans `assets/fonts/` (Space Grotesk, Inter, JetBrains
+  Mono, 199 Ko au total), déclarées dans `assets/fonts.css`. Pas de Google Fonts,
+  pas de CDN.
 
-Design tokens live at the top of `assets/site.css` (public), `assets/admin.css`
-(administration), `assets/landing.css` (landing) and `assets/setup.css`
-(installer). Change `--accent` in the four files to rebrand.
+Les jetons de design vivent en tête de `assets/site.css` (public),
+`assets/admin.css` (administration), `assets/landing.css` (page d’accueil) et
+`assets/setup.css` (installeur). Changez `--accent` dans les quatre fichiers pour
+rebrander.
 
 ## Documentation
 
-The same files as the archive; the public reader is `/documentation` (one page
-per chapter at `/documentation/{slug}`).
+Les mêmes fichiers que dans l’archive ; le lecteur public est `/documentation`
+(une page par chapitre sur `/documentation/{slug}`).
 
-- [Deployment](docs/DEPLOYMENT.md) — install step by step, Apache, Nginx
-- [Themes](docs/THEMES.md) — theme structure, tokens, tints, overrides
-- [Media library](docs/MEDIA.md) — accepted types, 10 MB / 50 MB, serving
-- [Security model](docs/SECURITY.md)
-- [Plugin API](docs/PLUGIN-API.md)
-- [REST API](docs/REST-API.md)
-- [AI engine](docs/AI.md)
-- [Live studio](docs/LIVE.md)
+- [Déploiement](docs/DEPLOYMENT.md) — installation pas à pas, Apache, Nginx
+- [Thèmes](docs/THEMES.md) — structure d’un thème, jetons, teintes, surcharges
+- [Médiathèque](docs/MEDIA.md) — types acceptés, 10 Mo / 50 Mo, diffusion
+- [Modèle de sécurité](docs/SECURITY.md)
+- [API d’extensions](docs/PLUGIN-API.md)
+- [API REST](docs/REST-API.md)
+- [Moteur d’IA](docs/AI.md)
+- [Studio live](docs/LIVE.md)
 
-## Compliance surfaces
+## Surfaces de conformité
 
-| Route | Purpose |
+| Route | Rôle |
 | --- | --- |
-| `POST /consent` | Consent endpoint (form post or JSON), returns the granted categories |
-| `GET /ai` | Generated AI transparency page (404 when disclosure is off) |
-| `GET /security.txt` | Security contact + disclosure policy |
-| `GET /llms.txt` | Machine-readable content index |
+| `POST /consent` | Point d’entrée du consentement (formulaire ou JSON), renvoie les catégories accordées |
+| `GET /ai` | Page de transparence IA générée (404 quand la divulgation est éteinte) |
+| `GET /security.txt` | Contact sécurité + politique de divulgation |
+| `GET /llms.txt` | Index de contenu lisible par les machines |
 
 ## Notes
 
-- The site name, tagline, languages, theme, home page mode, upload limit, API
-  rate limit and security toggles are managed from the admin settings.
-- Advanced options (trusted proxies, session cookie name, HTTPS enforcement at
-  the config level) live in `storage/config.php`.
-- There is no email-based password reset by design. Keep a backup of
-  `storage/config.php` and the database; the admin password can be updated with
-  a CLI script if necessary.
-- Licensing: refer to the `LICENSE` file at the repository root.
-- Vendor: **Fortress CMS is published by 2.13 · zigmoon.** The credit appears in
-  the public footer (`footer.publisher` in `app/lang/*.php`) and in every theme
-  and plugin manifest; the reference deployment is
+- Le nom du site, l’accroche, les langues, le thème, le mode de page d’accueil, la
+  limite de téléversement, la limite de débit de l’API et les interrupteurs de
+  sécurité se règlent depuis les réglages de l’administration.
+- Les options avancées (proxys de confiance, nom du cookie de session, application
+  de HTTPS au niveau de la configuration) vivent dans `storage/config.php`.
+- Il n’y a pas de réinitialisation de mot de passe par courriel, par conception.
+  Gardez une copie de `storage/config.php` et de la base ; le mot de passe
+  administrateur peut être changé avec un script en ligne de commande si
+  nécessaire.
+- Licence : voir [LICENSE](LICENSE) et la section [Licence](#licence).
+- Éditeur : **Fortress CMS est publié par 2.13 · zigmoon.** Le crédit apparaît dans
+  le pied de page public (`footer.publisher` dans `app/lang/*.php`), dans chaque
+  manifeste de thème et d’extension ; le déploiement de référence est
   `https://app.zigmoon.com/Fortress`.
+
+## Licence
+
+**Fortress CMS est un logiciel propriétaire, publié en source visible.** Le code
+est public pour que chacun puisse l’auditer avant de l’installer, pas pour être
+redistribué. Le texte complet et opposable est dans [LICENSE](LICENSE).
+
+Ce que vous pouvez faire, sans rien demander ni payer :
+
+- lire, auditer et compiler le code source ;
+- installer et exécuter le logiciel sur autant de serveurs que vous voulez, y
+  compris pour un usage commercial ;
+- modifier le code pour votre usage interne ;
+- écrire et publier vos propres thèmes et extensions.
+
+Ce qui demande une autorisation écrite préalable :
+
+- redistribuer le code, en tout ou en partie (miroir, archive, CDN, paquet) ;
+- revendre, louer ou sous-licencier le logiciel ;
+- l’exploiter comme service hébergé pour des tiers ;
+- distribuer une version modifiée ;
+- retirer les mentions de copyright et de paternité.
+
+Thèmes et extensions commerciaux, distribution en marque blanche, support :
+<https://2points13.fr/>.
+
+Le logiciel est fourni « en l’état », sans garantie d’aucune sorte. Voir
+[LICENSE](LICENSE) pour les termes exacts.
+
+---
+
+<p align="center">
+  <sub>Fortress CMS 1.5.1 — conçu et développé en France par 2.13 · zigmoon.</sub>
+</p>

@@ -1,0 +1,87 @@
+LICENCE PROPRIÉTAIRE — FORTRESS CMS
+
+Copyright © 2026 2.13 · Simon Dupont-Gellert. Tous droits réservés.
+
+Ce logiciel n'est pas un logiciel libre. Le code source est publié afin que
+quiconque puisse l'auditer avant de l'installer. La lecture n'accorde aucun
+droit d'usage au-delà de ceux énoncés ci-dessous.
+
+1. Objet
+
+   La présente licence couvre le code source de Fortress CMS publié dans ce
+   dépôt, ses fichiers de configuration d'exemple, ses thèmes et ses extensions
+   fournis à titre d'exemple, ainsi que sa documentation.
+
+2. Droits accordés
+
+   Toute personne qui obtient une copie de ce logiciel peut, gratuitement :
+
+   a) lire, auditer et compiler le code source, y compris en public, à condition
+      de mentionner l'origine du code ;
+   b) installer et exécuter le logiciel sur un nombre illimité de serveurs dont
+      elle est propriétaire ou exploitante ;
+   c) modifier le code source pour son propre usage interne ;
+   d) rédiger et publier des thèmes et des extensions compatibles, sans
+      obligation de reverser quoi que ce soit.
+
+   Ces droits sont accordés pour tout usage, y compris commercial, d'une
+   installation que vous exploitez vous-même.
+
+3. Interdictions
+
+   Il est interdit, sans autorisation écrite préalable :
+
+   a) de redistribuer le code source, en tout ou en partie, sous quelque forme
+      que ce soit — dépôt miroir, archive, CDN, paquet d'un gestionnaire de
+      dépendances, image de conteneur ;
+   b) de revendre, louer ou sous-licencier le logiciel, ou de le fournir en tant
+      que service hébergé (CMS exploité pour des tiers) ;
+   c) de distribuer une version modifiée du logiciel ;
+   d) de retirer, masquer ou modifier les mentions de copyright et de paternité
+      présentes dans le code, l'administration et le pied de page public.
+
+4. Thèmes et extensions
+
+   Les thèmes et extensions développés par des tiers, et le code qu'ils
+   contiennent, demeurent la propriété de leurs auteurs. Le noyau du logiciel
+   reste couvert par la présente licence.
+
+5. Marques
+
+   Les noms Fortress, 2.13 et zigmoon, ainsi que leurs logos, sont des marques
+   de 2.13. La présente licence n'accorde aucun droit sur ces marques.
+
+6. Absence de garantie
+
+   LE LOGICIEL EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE
+   OU IMPLICITE, Y COMPRIS MAIS SANS S'Y LIMITER LES GARANTIES DE QUALITÉ
+   MARCHANDE, D'ADÉQUATION À UN USAGE PARTICULIER ET D'ABSENCE DE CONTREFAÇON.
+   EN AUCUN CAS L'AUTEUR OU LE TITULAIRE DU COPYRIGHT NE SAURAIT ÊTRE TENU
+   RESPONSABLE D'UNE RÉCLAMATION, D'UN DOMMAGE OU DE TOUTE AUTRE RESPONSABILITÉ,
+   QU'ELLE RÉSULTE D'UN CONTRAT, D'UN DÉLIT OU D'AUTRE CHOSE, DÉCOULANT DU
+   LOGICIEL OU DE SON UTILISATION.
+
+7. Droit applicable
+
+   La présente licence est régie par le droit français. Tout litige relève des
+   tribunaux compétents du ressort du siège de 2.13.
+
+8. Contact
+
+   Demande de licence commerciale, de redistribution ou de distribution en
+   marque blanche : https://2points13.fr/
+
+--------------------------------------------------------------------------------
+
+PROPRIETARY LICENSE — FORTRESS CMS (summary, the French text above prevails)
+
+Copyright © 2026 2.13 · Simon Dupont-Gellert. All rights reserved.
+
+This is not free software. The source is public so that anyone can audit it
+before installing it. You may read, audit, modify and run it on servers you
+own or operate, for any purpose including commercial use. You may not
+redistribute it, mirror it, publish modified versions, resell it, or run it as
+a hosted service for third parties without prior written permission. Themes and
+plugins written by others remain their authors' property. The names Fortress,
+2.13 and zigmoon, and their logos, remain the trademarks of 2.13. Provided
+"as is", without warranty of any kind.
