@@ -53,6 +53,11 @@ final class Release
 
     private const RUNTIME_DIRECTORIES = ['', 'cache', 'live', 'logs', 'sessions', 'uploads'];
 
+    /** Timestamp stored on the empty storage/ directories (1980-01-01, the ZIP
+     *  epoch). Fixed, so the archive stays byte-identical between two builds:
+     *  a published SHA-256 must not change just because a rebuild happened. */
+    private const ARCHIVE_EPOCH = 315532800;
+
     /** Runtime files that must survive the storage/ exclusion (defence in depth). */
     private const RUNTIME_FILES = ['storage/.htaccess', 'storage/.gitignore'];
 
@@ -151,7 +156,7 @@ final class Release
         $temporary = $target . '.' . bin2hex(random_bytes(4)) . '.tmp';
         $zip = new Zip($temporary);
         foreach (self::RUNTIME_DIRECTORIES as $runtime) {
-            $zip->addEmptyDir(self::ARCHIVE_ROOT . '/storage' . ($runtime === '' ? '' : '/' . $runtime), $newest);
+            $zip->addEmptyDir(self::ARCHIVE_ROOT . '/storage' . ($runtime === '' ? '' : '/' . $runtime), self::ARCHIVE_EPOCH);
         }
         foreach (self::RUNTIME_FILES as $runtimeFile) {
             $source = FORTRESS_ROOT . '/' . $runtimeFile;
@@ -223,16 +228,31 @@ final class Release
     {
         $root = FORTRESS_ROOT;
         $files = [];
-        /* The installation root's own mtime catches top-level files that were
-           deleted: nothing else in the archive can report them once they are
-           gone. */
-        $newest = (int) @filemtime($root) ?: 0;
+        /* Staleness is decided from what the archive actually ships: the files
+           below, their directories, and the two runtime files. The project
+           root's own mtime is deliberately ignored — building an export into
+           dist/ bumps it, which used to rebuild the archive (and its hash) on
+           every export for no content change. */
+        $newest = 0;
+
+        foreach (scandir($root) ?: [] as $entry) {
+            if (in_array($entry, self::SKIP_DIRECTORIES, true)) {
+                continue;
+            }
+            $newest = max($newest, (int) @filemtime($root . '/' . $entry));
+        }
 
         $iterator = new \RecursiveIteratorIterator(
             new \RecursiveCallbackFilterIterator(
                 new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
                 static function (\SplFileInfo $file) use ($root, &$newest): bool {
                     $relative = self::relative($root, $file->getPathname());
+                    if ($relative === '') {
+                        /* The project root itself: traverse it, but never take
+                           its mtime — creating or deleting dist/ would then
+                           rebuild the archive with identical content. */
+                        return true;
+                    }
                     $first = explode('/', $relative)[0] ?? '';
                     if ($file->isDir()) {
                         if (in_array($first, self::SKIP_DIRECTORIES, true)) {
