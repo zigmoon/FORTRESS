@@ -122,7 +122,8 @@ final class Content
             }
         }
         if (!empty($options['q'])) {
-            $where[] = 'EXISTS (SELECT 1 FROM content_translations s WHERE s.content_id = c.id AND (s.title LIKE ? OR s.excerpt LIKE ? OR s.body_md LIKE ?))';
+            $likeOp = $db->like();
+            $where[] = 'EXISTS (SELECT 1 FROM content_translations s WHERE s.content_id = c.id AND (s.title ' . $likeOp . ' ? OR s.excerpt ' . $likeOp . ' ? OR s.body_md ' . $likeOp . ' ?))';
             $like = '%' . $options['q'] . '%';
             array_push($params, $like, $like, $like);
         }

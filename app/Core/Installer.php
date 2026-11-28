@@ -54,6 +54,13 @@ final class Installer
                 'hint' => t('install.req.mysql_hint'),
             ],
             [
+                'label' => t('install.req.pgsql'),
+                'ok' => in_array('pgsql', $drivers, true),
+                'detail' => in_array('pgsql', $drivers, true) ? t('install.req.enabled') : t('install.req.missing'),
+                'required' => false,
+                'hint' => t('install.req.pgsql_hint'),
+            ],
+            [
                 'label' => t('install.req.openssl'),
                 'ok' => extension_loaded('openssl'),
                 'detail' => extension_loaded('openssl') ? t('install.req.enabled') : t('install.req.missing'),
@@ -108,7 +115,7 @@ final class Installer
     public static function canInstall(): bool
     {
         $drivers = PDO::getAvailableDrivers();
-        if (!in_array('sqlite', $drivers, true) && !in_array('mysql', $drivers, true)) {
+        if (array_intersect(Database::DRIVERS, $drivers) === []) {
             return false;
         }
         foreach (self::requirements() as $requirement) {
@@ -119,7 +126,9 @@ final class Installer
         return true;
     }
 
-    /** @return list<array{name: string, label: string, available: bool}> */
+    /**
+     * @return list<array{name: string, label: string, available: bool, stars: int, rating: string, summary: string, recommended: string, notes: list<array{type: string, text: string}>}>
+     */
     public static function drivers(): array
     {
         $drivers = class_exists(PDO::class) ? PDO::getAvailableDrivers() : [];
@@ -153,6 +162,21 @@ final class Installer
                     ['type' => 'warn', 'text' => t('install.db.mysql_n4')],
                 ],
             ],
+            [
+                'name' => 'pgsql',
+                'label' => t('install.db.pgsql'),
+                'available' => in_array('pgsql', $drivers, true),
+                'stars' => 5,
+                'rating' => t('install.db.pgsql_rating'),
+                'summary' => t('install.db.pgsql_summary'),
+                'recommended' => '',
+                'notes' => [
+                    ['type' => 'good', 'text' => t('install.db.pgsql_n1')],
+                    ['type' => 'good', 'text' => t('install.db.pgsql_n2')],
+                    ['type' => 'warn', 'text' => t('install.db.pgsql_n3')],
+                    ['type' => 'warn', 'text' => t('install.db.pgsql_n4')],
+                ],
+            ],
         ];
     }
 
@@ -161,10 +185,11 @@ final class Installer
     {
         $db = new Database($config);
         $db->value('SELECT 1');
-        if ($db->driver() === 'mysql') {
-            return 'MySQL ' . (string) $db->value('SELECT VERSION()');
-        }
-        return 'SQLite ' . (string) $db->value('SELECT sqlite_version()');
+        return match ($db->driver()) {
+            'mysql' => 'MySQL ' . (string) $db->value('SELECT VERSION()'),
+            'pgsql' => 'PostgreSQL ' . (string) $db->value('SHOW server_version'),
+            default => 'SQLite ' . (string) $db->value('SELECT sqlite_version()'),
+        };
     }
 
     public static function baseUrl(): string

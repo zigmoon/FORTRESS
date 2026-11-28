@@ -36,14 +36,20 @@
         update();
     });
 
-    const mysqlBlock = document.querySelector('[data-db-mysql]');
+    const serverBlock = document.querySelector('[data-db-server]');
+    const defaultPorts = { mysql: '3306', pgsql: '5432' };
+    const portInput = serverBlock?.querySelector('input[name="port"]');
     const driverInputs = document.querySelectorAll('[data-db-driver]');
     driverInputs.forEach((input) => {
         input.addEventListener('change', () => {
             document.querySelectorAll('.driver-card').forEach((card) => card.classList.remove('is-selected'));
             input.closest('.driver-card')?.classList.add('is-selected');
-            if (mysqlBlock) {
-                mysqlBlock.hidden = input.value !== 'mysql' || !input.checked;
+            if (serverBlock) {
+                const port = defaultPorts[input.value];
+                serverBlock.hidden = !port || !input.checked;
+                if (port && portInput && (!portInput.value || Object.values(defaultPorts).includes(portInput.value))) {
+                    portInput.value = port;
+                }
             }
         });
     });

@@ -1,8 +1,8 @@
 {
   "name": "photo",
   "title": "Photo",
-  "version": "1.5.1",
-  "author": "2.13 · zigmoon",
+  "version": "1.6.0",
+  "author": "2.13 Â· zigmoon",
   "description": "A gallery-first theme: full-frame images, mono captions, almost no chrome. The photograph is the layout.",
   "scheme": "dark",
   "colors": { "accent": "#0a66ff", "background": "#0b0d10" }

@@ -3,7 +3,7 @@
 /** @var list<string> $errors */
 /** @var list<array<string, mixed>> $requirements */
 /** @var bool $canInstall */
-/** @var list<array{name: string, label: string, available: bool}> $drivers */
+/** @var list<array{name: string, label: string, available: bool, stars: int, rating: string, summary: string, recommended: string, notes: list<array{type: string, text: string}>}> $drivers */
 /** @var array<string, mixed> $db */
 /** @var array<string, mixed> $site */
 /** @var array<string, mixed> $admin */
@@ -131,7 +131,8 @@
         <div class="field">
             <span class="hint"><?= e(t('install.database.sqlite_hint', [':path' => 'storage/app.db'])) ?></span>
         </div>
-        <div data-db-mysql <?= ($db['driver'] ?? 'sqlite') === 'mysql' ? '' : 'hidden' ?>>
+        <?php $serverDriver = in_array($db['driver'] ?? 'sqlite', ['mysql', 'pgsql'], true); ?>
+        <div data-db-server <?= $serverDriver ? '' : 'hidden' ?>>
             <div class="grid-2">
                 <div class="field">
                     <label for="host"><?= e(t('install.database.host')) ?></label>
@@ -139,7 +140,7 @@
                 </div>
                 <div class="field">
                     <label for="port"><?= e(t('install.database.port')) ?></label>
-                    <input type="number" id="port" name="port" value="<?= e((string) ($db['port'] ?? '3306')) ?>" min="1" max="65535">
+                    <input type="number" id="port" name="port" value="<?= e((string) ($db['port'] ?? (($db['driver'] ?? '') === 'pgsql' ? '5432' : '3306'))) ?>" min="1" max="65535">
                 </div>
             </div>
             <div class="field">
@@ -156,7 +157,7 @@
                     <input type="password" id="password" name="password" value="" maxlength="200" autocomplete="current-password">
                 </div>
             </div>
-            <p class="hint"><?= e(t('install.database.mysql_hint')) ?></p>
+            <p class="hint"><?= e(t('install.database.server_hint')) ?></p>
         </div>
         <div class="wizard-actions">
             <button type="submit" class="btn btn-primary"><?= e(t('install.test_and_continue')) ?></button>

@@ -11,14 +11,20 @@ use RuntimeException;
 
 final class Database
 {
+    /** @var list<string> */
+    public const DRIVERS = ['sqlite', 'mysql', 'pgsql'];
+
     private PDO $pdo;
     private string $driver;
+
+    /** @var array<string, bool> */
+    private array $idColumns = [];
 
     /** @param array<string, mixed> $config */
     public function __construct(array $config)
     {
         $driver = (string) ($config['driver'] ?? 'sqlite');
-        if (!in_array($driver, ['sqlite', 'mysql'], true)) {
+        if (!in_array($driver, self::DRIVERS, true)) {
             throw new RuntimeException('Unsupported database driver.');
         }
         $this->driver = $driver;
@@ -38,7 +44,7 @@ final class Database
             $this->pdo->exec('PRAGMA journal_mode = WAL');
             $this->pdo->exec('PRAGMA synchronous = NORMAL');
             $this->pdo->exec('PRAGMA busy_timeout = 5000');
-        } else {
+        } elseif ($driver === 'mysql') {
             $host = (string) ($config['host'] ?? '127.0.0.1');
             $port = (int) ($config['port'] ?? 3306);
             $name = (string) ($config['database'] ?? '');
@@ -56,6 +62,25 @@ final class Database
             } catch (PDOException) {
                 // Shared hosts sometimes restrict sql_mode changes; defaults remain safe.
             }
+        } else {
+            $host = (string) ($config['host'] ?? '127.0.0.1');
+            $port = (int) ($config['port'] ?? 5432);
+            $name = (string) ($config['database'] ?? '');
+            if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]{0,62}$/', $name)) {
+                throw new RuntimeException('Invalid database name.');
+            }
+            // Host may be a name, an address or a Unix socket directory.
+            if (!preg_match('/^[A-Za-z0-9._:\/\[\]-]{1,190}$/', $host)) {
+                throw new RuntimeException('Invalid database host.');
+            }
+            $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s', $host, $port, $name);
+            $this->pdo = new PDO($dsn, (string) ($config['username'] ?? ''), (string) ($config['password'] ?? ''), [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]);
+            $this->pdo->exec("SET client_encoding TO 'UTF8'");
+            $this->pdo->exec("SET TIME ZONE 'UTC'");
         }
     }
 
@@ -73,6 +98,12 @@ final class Database
     public function driver(): string
     {
         return $this->driver;
+    }
+
+    /** Case-insensitive pattern operator required by the active driver. */
+    public function like(): string
+    {
+        return $this->driver === 'pgsql' ? 'ILIKE' : 'LIKE';
     }
 
     /** @param array<string|int, mixed> $params */
@@ -132,6 +163,16 @@ final class Database
             implode(', ', $columns),
             implode(', ', array_map(static fn (string $c): string => ':' . $c, $columns))
         );
+        if ($this->driver === 'pgsql') {
+            // PostgreSQL has no lastInsertId() without a sequence name; ask for
+            // the generated key instead, and only when the table owns one.
+            if (!$this->hasIdColumn($table)) {
+                $this->run($sql, $data);
+                return 0;
+            }
+            $row = $this->run($sql . ' RETURNING id', $data)->fetch();
+            return is_array($row) ? (int) $row['id'] : 0;
+        }
         $this->run($sql, $data);
         return (int) $this->pdo->lastInsertId();
     }
@@ -182,9 +223,15 @@ final class Database
             return $this->value("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name = ?", [$table]) > 0;
         }
         return $this->value(
-            'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?',
+            'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = ' . $this->schemaFunction() . ' AND table_name = ?',
             [$table]
         ) > 0;
+    }
+
+    /** SQL expression returning the schema the connection resolves unqualified names to. */
+    public function schemaFunction(): string
+    {
+        return $this->driver === 'pgsql' ? 'current_schema()' : 'DATABASE()';
     }
 
     public function transaction(callable $callback): mixed
@@ -200,6 +247,19 @@ final class Database
             }
             throw $e;
         }
+    }
+
+    private function hasIdColumn(string $table): bool
+    {
+        if (!isset($this->idColumns[$table])) {
+            $this->assertIdentifier($table);
+            $this->idColumns[$table] = (int) $this->value(
+                'SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = ' . $this->schemaFunction()
+                . ' AND table_name = ? AND column_name = ?',
+                [$table, 'id']
+            ) > 0;
+        }
+        return $this->idColumns[$table];
     }
 
     private function assertIdentifier(string $identifier): void

@@ -7,10 +7,33 @@ required.
 ## Requirements
 
 - PHP 8.2 to 8.4 (8.3 recommended), 64-bit.
-- `pdo_sqlite` (recommended) or `pdo_mysql`.
+- One PDO driver: `pdo_sqlite` (recommended), `pdo_mysql` or `pdo_pgsql`.
 - `openssl` and `fileinfo` (required), `mbstring` (recommended).
 - Apache with `mod_rewrite` and `mod_headers`, or Nginx with PHP-FPM.
 - HTTPS certificate (Let's Encrypt is fine).
+
+### Choosing a database
+
+| Engine | Driver | Prepare beforehand |
+| --- | --- | --- |
+| SQLite | `pdo_sqlite` | Nothing: `storage/app.db` is created by the installer |
+| MySQL / MariaDB | `pdo_mysql` | A database and a user limited to it; port 3306 (or your own) |
+| PostgreSQL | `pdo_pgsql` | A database and a role limited to it, on port 5432 by default |
+
+```sql
+-- PostgreSQL, before running the installer
+CREATE DATABASE fortress_prod;
+CREATE ROLE fortress LOGIN PASSWORD 'a long unique password';
+GRANT ALL PRIVILEGES ON DATABASE fortress_prod TO fortress;
+\c fortress_prod
+GRANT ALL ON SCHEMA public TO fortress;
+```
+
+The installer tests the connection before writing `storage/config.php`, so a
+wrong port or password fails on that screen with nothing to clean up. The
+schema is generated natively for the engine you pick (`SERIAL`, `RETURNING id`
+and `ILIKE` on PostgreSQL); there is no automatic data migration from one engine
+to another — pick once, on a fresh install.
 
 ## Installation, step by step
 
@@ -62,7 +85,7 @@ automatically. If you see a directory listing or a 403 instead, `mod_rewrite`
 | Screen | What you do | Default |
 | --- | --- | --- |
 | Requirements | Nothing; PHP, PDO and `storage/` are checked for you | PHP 8.2+, `pdo_sqlite` |
-| Database | Pick SQLite (no credentials) or fill in MySQL | SQLite in `storage/app.db` |
+| Database | Pick SQLite (no credentials) or fill in MySQL/PostgreSQL | SQLite in `storage/app.db` |
 | Site | Name, tagline, languages, contact email | English, all four locales enabled |
 | Administrator | Name, email, password (12 characters minimum) | Argon2id hash |
 
@@ -97,7 +120,7 @@ your home page in **Content → Pages**.
 
 Back up at least:
 
-- `storage/app.db` (or a `mysqldump` of the database),
+- `storage/app.db` (or a `mysqldump` / `pg_dump` of the database),
 - `storage/config.php`,
 - `storage/uploads/`,
 - your theme and plugin customisations.
@@ -111,8 +134,9 @@ Back up at least:
 set `storage/` to `775`; on a VPS run the `chown`/`chmod` pair in step 2.
 
 **500 after the database screen** — the SQLite file could not be created:
-`storage/` must be writable *and* not on a read-only mount. For MySQL, check
-that the database exists and the user may create tables.
+`storage/` must be writable *and* not on a read-only mount. For MySQL or
+PostgreSQL, check that the database exists, that the server accepts TCP
+connections on the chosen port and that the user may create tables.
 
 **Login succeeds, then you are logged out immediately** — cookies are blocked,
 or the site is reached through both `http://` and `https://`. Pick one host name
@@ -236,7 +260,7 @@ out of the panel.
 
 Back up at least:
 
-- `storage/app.db` (or a `mysqldump` of the database),
+- `storage/app.db` (or a `mysqldump` / `pg_dump` of the database),
 - `storage/config.php`,
 - `storage/uploads/` (if you store media),
 - your theme and plugin customisations.

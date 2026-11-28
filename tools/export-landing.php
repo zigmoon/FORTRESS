@@ -696,9 +696,14 @@ function export_render(array $args): int
     $host = (string) (parse_url($domain, PHP_URL_HOST) ?: 'localhost');
 
     putenv('FORTRESS_BASE_PATH=' . $base);
+    /* The export must not inherit the site's default locale: "/" answers in
+       whatever the installed site defaults to, so each page asks for its own
+       language explicitly. */
+    $_GET = ['lang' => $locale];
     $_SERVER = array_merge($_SERVER, [
         'REQUEST_METHOD' => 'GET',
-        'REQUEST_URI' => $base . EXPORT_CMS_PATHS[$locale],
+        'REQUEST_URI' => $base . EXPORT_CMS_PATHS[$locale] . '?lang=' . $locale,
+        'QUERY_STRING' => 'lang=' . $locale,
         'SCRIPT_NAME' => $base . '/index.php',
         'PHP_SELF' => $base . '/index.php',
         'DOCUMENT_ROOT' => dirname($root),
@@ -1207,7 +1212,8 @@ ce fichier.
 ## Et si je veux le site complet ?
 
 Cette page est une vitrine. Pour l’administration, le blog, la recherche, les
-démos de thèmes et `llms.txt`, il faut PHP 8.2+ et une base SQLite ou MySQL :
+démos de thèmes et `llms.txt`, il faut PHP 8.2+ et une base SQLite, MySQL ou
+PostgreSQL :
 déposez le contenu de `{$zipName}` sur l’hébergement, rendez `storage/`
 accessible en écriture, puis ouvrez le site — l’installeur se lance seul.
 README;

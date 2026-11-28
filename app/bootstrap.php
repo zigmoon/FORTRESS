@@ -9,7 +9,7 @@ declare(strict_types=1);
  * polyfills, hardened error handling and view helpers.
  */
 
-define('FORTRESS_VERSION', '1.5.1');
+define('FORTRESS_VERSION', '1.6.0');
 define('FORTRESS_SCHEMA_VERSION', '1.2.0');
 define('FORTRESS_PHP_MIN', '8.2.0');
 define('FORTRESS_ROOT', dirname(__DIR__));

@@ -14,6 +14,7 @@ require __DIR__ . '/app/bootstrap.php';
 
 use Fortress\Core\App;
 use Fortress\Core\Csrf;
+use Fortress\Core\Database;
 use Fortress\Core\HttpException;
 use Fortress\Core\I18n;
 use Fortress\Core\Installer;
@@ -121,33 +122,42 @@ if ($request->isPost() && in_array($step, ['requirements', 'database', 'site', '
 
             case 'database':
                 $driver = (string) $request->input('driver', 'sqlite');
-                if (!in_array($driver, ['sqlite', 'mysql'], true)) {
+                if (!in_array($driver, Database::DRIVERS, true)) {
                     $errors[] = t('install.error.driver');
                     break;
                 }
+                $sqlite = $driver === 'sqlite';
+                $defaultPort = $driver === 'pgsql' ? 5432 : 3306;
                 $db = [
                     'driver' => $driver,
                     'host' => trim((string) $request->input('host', '127.0.0.1')),
-                    'port' => (string) max(1, min(65535, $request->integer('port', 3306))),
+                    'port' => (string) max(1, min(65535, $request->integer('port', $defaultPort))),
                     'database' => trim((string) $request->input('database', '')),
                     'username' => trim((string) $request->input('username', '')),
                     'password' => (string) ($request->post['password'] ?? ''),
                 ];
-                if ($driver === 'sqlite') {
+                if ($sqlite) {
                     $dbConfig = ['driver' => 'sqlite', 'path' => FORTRESS_STORAGE . '/app.db'];
                     $db = array_merge($dbDefaults, ['driver' => 'sqlite']);
                 } else {
-                    if (!preg_match('/^[A-Za-z0-9._:\[\]-]{1,190}$/', $db['host'])) {
+                    // PostgreSQL also accepts a Unix socket directory as host.
+                    $hostPattern = $driver === 'pgsql'
+                        ? '/^[A-Za-z0-9._:\/\[\]-]{1,190}$/'
+                        : '/^[A-Za-z0-9._:\[\]-]{1,190}$/';
+                    if (!preg_match($hostPattern, $db['host'])) {
                         $errors[] = t('install.error.database_detail');
                     }
-                    if (!preg_match('/^[A-Za-z0-9_\-]{1,64}$/', $db['database'])) {
+                    $namePattern = $driver === 'pgsql'
+                        ? '/^[A-Za-z_][A-Za-z0-9_]{0,62}$/'
+                        : '/^[A-Za-z0-9_\-]{1,64}$/';
+                    if (!preg_match($namePattern, $db['database'])) {
                         $errors[] = t('install.error.db_name');
                     }
                     if ($db['username'] === '') {
                         $errors[] = t('install.error.db_user');
                     }
                     $dbConfig = [
-                        'driver' => 'mysql',
+                        'driver' => $driver,
                         'host' => $db['host'],
                         'port' => (int) $db['port'],
                         'database' => $db['database'],

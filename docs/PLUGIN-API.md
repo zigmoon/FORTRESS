@@ -173,7 +173,10 @@ $rows = $db->fetchAll('SELECT * FROM contact_messages ORDER BY id DESC LIMIT 50'
 `delete`, `transaction`, `driver` and `pdo` (escape hatch for DDL).
 
 Use the driver name to write portable `CREATE TABLE` statements (SQLite uses
-`INTEGER PRIMARY KEY AUTOINCREMENT`, MySQL uses `INT UNSIGNED AUTO_INCREMENT`).
+`INTEGER PRIMARY KEY AUTOINCREMENT`, MySQL uses `INT UNSIGNED AUTO_INCREMENT`,
+PostgreSQL uses `SERIAL PRIMARY KEY`). `Database::insert()` returns the generated
+key on every driver, including PostgreSQL where it relies on `RETURNING id`, so
+never call `lastInsertId()` directly.
 
 ### View and response helpers
 
@@ -328,7 +331,7 @@ state once the site-wide setting and the per-item switch are applied.
 
 ## Versioning
 
-The CMS version is `FORTRESS_VERSION` (`1.5.1`). Declare a compatible range in
+The CMS version is `FORTRESS_VERSION` (`1.6.0`). Declare a compatible range in
 `requires.cms`. Breaking API changes will increment the CMS major version.
 
 Reserved route prefixes (plugins cannot claim them): `admin`, `api`, `assets`,

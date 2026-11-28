@@ -12,16 +12,23 @@ final class Migrator
 
     public function run(): void
     {
-        $mysql = $this->db->driver() === 'mysql';
+        $driver = $this->db->driver();
+        $mysql = $driver === 'mysql';
+        $pgsql = $driver === 'pgsql';
 
-        $id = $mysql ? 'INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
+        $id = match ($driver) {
+            'mysql' => 'INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY',
+            'pgsql' => 'SERIAL PRIMARY KEY',
+            default => 'INTEGER PRIMARY KEY AUTOINCREMENT',
+        };
         $userId = $mysql ? 'INT UNSIGNED NULL' : 'INTEGER NULL';
         $mediaId = $mysql ? 'INT UNSIGNED NULL' : 'INTEGER NULL';
-        $key = $mysql ? 'VARCHAR(190)' : 'TEXT';
-        $short = $mysql ? 'VARCHAR(100)' : 'TEXT';
-        $mid = $mysql ? 'VARCHAR(500)' : 'TEXT';
+        $key = $mysql || $pgsql ? 'VARCHAR(190)' : 'TEXT';
+        $short = $mysql || $pgsql ? 'VARCHAR(100)' : 'TEXT';
+        $mid = $mysql || $pgsql ? 'VARCHAR(500)' : 'TEXT';
         $long = $mysql ? 'LONGTEXT' : 'TEXT';
-        $bool = $mysql ? 'TINYINT(1) NOT NULL DEFAULT 0' : 'INTEGER NOT NULL DEFAULT 0';
+        /* Booleans stay 0/1 integers on every engine: portable reads, no casts. */
+        $bool = $mysql ? 'TINYINT(1) NOT NULL DEFAULT 0' : ($pgsql ? 'SMALLINT NOT NULL DEFAULT 0' : 'INTEGER NOT NULL DEFAULT 0');
         $int = $mysql ? 'INT UNSIGNED NOT NULL DEFAULT 0' : 'INTEGER NOT NULL DEFAULT 0';
         $engine = $mysql ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
 
@@ -112,7 +119,7 @@ final class Migrator
         $tables[] = "CREATE TABLE IF NOT EXISTS api_keys (
             id $id,
             label $short NOT NULL,
-            key_hash CHAR(64) NOT NULL,
+            key_hash " . ($pgsql ? 'VARCHAR(64)' : 'CHAR(64)') . " NOT NULL,
             prefix VARCHAR(24) NOT NULL,
             scopes $long NOT NULL,
             created_by $userId,
@@ -172,7 +179,7 @@ final class Migrator
             policy_version VARCHAR(20) NOT NULL,
             categories $long NOT NULL,
             action VARCHAR(20) NOT NULL,
-            ip_hash CHAR(32) NULL,
+            ip_hash " . ($pgsql ? 'VARCHAR(32)' : 'CHAR(32)') . " NULL,
             user_agent $key NULL"
             . ($mysql ? ', KEY idx_consent_at (at)' : '')
             . "
@@ -216,11 +223,11 @@ final class Migrator
             }
         }
 
-        if ($this->db->value('SELECT COUNT(*) FROM schema_migrations WHERE version = ?', ['1.0.0']) === 0) {
+        if ((int) $this->db->value('SELECT COUNT(*) FROM schema_migrations WHERE version = ?', ['1.0.0']) === 0) {
             $this->db->insert('schema_migrations', ['version' => '1.0.0', 'applied_at' => now_iso()]);
         }
 
-        if ($this->db->value('SELECT COUNT(*) FROM schema_migrations WHERE version = ?', [FORTRESS_SCHEMA_VERSION]) === 0) {
+        if ((int) $this->db->value('SELECT COUNT(*) FROM schema_migrations WHERE version = ?', [FORTRESS_SCHEMA_VERSION]) === 0) {
             $this->db->insert('schema_migrations', ['version' => FORTRESS_SCHEMA_VERSION, 'applied_at' => now_iso()]);
         }
     }
@@ -242,14 +249,19 @@ final class Migrator
             return;
         }
 
+        $flag = match ($db->driver()) {
+            'mysql' => 'TINYINT(1)',
+            'pgsql' => 'SMALLINT',
+            default => 'INTEGER',
+        };
         if (!self::columnExists($db, 'content', 'auto_publish')) {
-            $db->pdo()->exec('ALTER TABLE content ADD COLUMN auto_publish ' . ($db->driver() === 'mysql' ? 'TINYINT(1) NOT NULL DEFAULT 0' : 'INTEGER NOT NULL DEFAULT 0'));
+            $db->pdo()->exec('ALTER TABLE content ADD COLUMN auto_publish ' . $flag . ' NOT NULL DEFAULT 0');
         }
         if (!self::columnExists($db, 'content', 'ai_generated')) {
-            $db->pdo()->exec('ALTER TABLE content ADD COLUMN ai_generated ' . ($db->driver() === 'mysql' ? 'TINYINT(1) NOT NULL DEFAULT 0' : 'INTEGER NOT NULL DEFAULT 0'));
+            $db->pdo()->exec('ALTER TABLE content ADD COLUMN ai_generated ' . $flag . ' NOT NULL DEFAULT 0');
         }
         if (!self::columnExists($db, 'content', 'ai_watermark')) {
-            $db->pdo()->exec('ALTER TABLE content ADD COLUMN ai_watermark ' . ($db->driver() === 'mysql' ? 'TINYINT(1) NOT NULL DEFAULT 1' : 'INTEGER NOT NULL DEFAULT 1'));
+            $db->pdo()->exec('ALTER TABLE content ADD COLUMN ai_watermark ' . $flag . ' NOT NULL DEFAULT 1');
         }
 
         $db->run('DELETE FROM schema_migrations WHERE version = ?', [FORTRESS_SCHEMA_VERSION]);
@@ -268,7 +280,8 @@ final class Migrator
                 return false;
             }
             return (int) $db->value(
-                'SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?',
+                'SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = ' . $db->schemaFunction()
+                . ' AND table_name = ? AND column_name = ?',
                 [$table, $column]
             ) > 0;
         } catch (\Throwable) {

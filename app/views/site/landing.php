@@ -118,6 +118,7 @@ foreach ($themeTabs as $themeName => $themeKey) {
             <p class="hero-meta">
                 <span>v<?= e(FORTRESS_VERSION) ?></span>
                 <span><?= e(t('land.meta_php')) ?></span>
+                <span><?= e(t('land.meta_db')) ?></span>
                 <span><?= e(t('land.meta_deps')) ?></span>
                 <span><?= e(t('land.meta_telemetry')) ?></span>
             </p>
@@ -143,6 +144,26 @@ foreach ($themeTabs as $themeName => $themeKey) {
         <?php endforeach; ?>
     </div>
 </div>
+
+<section class="section section-news" id="databases">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow"><span class="news-chip"><?= e(t('land.db_new')) ?></span><?= e(t('land.db_eyebrow')) ?></p>
+            <h2><?= e(t('land.db_h')) ?></h2>
+            <p class="section-lead"><?= e(t('land.db_lead')) ?></p>
+        </div>
+        <div class="gen-grid">
+            <?php foreach (['sqlite', 'mysql', 'pgsql'] as $index => $engine): ?>
+                <article class="gen-item">
+                    <span class="gen-num" aria-hidden="true"><?= e(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)) ?></span>
+                    <h3><?= e(t('land.db_' . $engine . '_t')) ?></h3>
+                    <p><?= e(t('land.db_' . $engine . '_b')) ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <p class="compare-note"><?= e(t('land.db_note')) ?></p>
+    </div>
+</section>
 
 <?php if ($demoTabs !== []): ?>
 <section class="section" id="try">

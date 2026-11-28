@@ -106,6 +106,7 @@ Every response receives:
 - PDO prepared statements for every query.
 - Identifier whitelisting for dynamic table/column names.
 - Strict SQL mode on MySQL where permitted.
+- PostgreSQL connections pin `client_encoding` to UTF8 and `TimeZone` to UTC.
 - SQLite uses WAL, foreign keys and a busy timeout.
 - SQLite database, configuration and uploads live in `storage/`, denied by
   `.htaccess` and Nginx rules.
@@ -316,7 +317,7 @@ Before enabling a plugin:
 - No email-based password reset by design: use the account page or restore from
   a backup; the admin account can be updated with a CLI script if locked out.
 - Malicious plugins are equivalent to a server compromise.
-- SQLite is single-node; use MySQL for multi-server deployments.
+- SQLite is single-node; use MySQL or PostgreSQL for multi-server deployments.
 - The CMS does not manage TLS certificates, backups, mail delivery or WAF rules.
 - Security depends on the hosting environment: protect PHP-FPM, the database and
   the filesystem.

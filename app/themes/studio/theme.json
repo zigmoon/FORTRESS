@@ -1,8 +1,8 @@
 {
   "name": "studio",
   "title": "Studio",
-  "version": "1.5.1",
-  "author": "2.13 · zigmoon",
+  "version": "1.6.0",
+  "author": "2.13 Â· zigmoon",
   "description": "SuperPrint-inspired: large display type, bento grids, tinted surfaces and a sticky chrome. Still black, white and one accent.",
   "colors": { "accent": "#0a66ff", "background": "#ffffff" }
 }

@@ -222,6 +222,18 @@
 .gen-item h3 { font-size: 1rem; letter-spacing: -.015em; margin: 0; }
 .gen-item p { margin: 0; color: var(--dim); font-size: .87rem; }
 
+/* ------------------------------------------------------------ databases */
+
+/* Release band for the database engines: a tinted ground so the announcement
+   reads as news without competing with the hero. */
+.section-news { background: var(--accent-soft); border-top: 1px solid #cfe2f8; border-bottom: 1px solid #cfe2f8; }
+.section-news .gen-item { background: #fbfdff; }
+.news-chip {
+    display: inline-block; margin-right: .6rem; padding: .12rem .45rem;
+    background: var(--accent); color: #fff; border-radius: 999px;
+    font-size: .6rem; letter-spacing: .12em;
+}
+
 /* -------------------------------------------------------------- security */
 
 .sec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }

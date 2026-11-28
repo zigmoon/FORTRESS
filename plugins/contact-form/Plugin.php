@@ -109,6 +109,16 @@ final class Plugin implements PluginInterface
                 created_at VARCHAR(40) NOT NULL,
                 KEY idx_contact_created (created_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
+        } elseif ($db->driver() === 'pgsql') {
+            $sql = "CREATE TABLE IF NOT EXISTS contact_messages (
+                id SERIAL PRIMARY KEY,
+                name VARCHAR(100) NOT NULL,
+                email VARCHAR(190) NOT NULL,
+                message TEXT NOT NULL,
+                ip_hash VARCHAR(64) NOT NULL,
+                user_agent VARCHAR(255) NULL,
+                created_at VARCHAR(40) NOT NULL
+            )";
         } else {
             $sql = "CREATE TABLE IF NOT EXISTS contact_messages (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -121,5 +131,8 @@ final class Plugin implements PluginInterface
             )";
         }
         $db->pdo()->exec($sql);
+        if ($db->driver() === 'pgsql') {
+            $db->pdo()->exec('CREATE INDEX IF NOT EXISTS idx_contact_created ON contact_messages (created_at)');
+        }
     }
 }

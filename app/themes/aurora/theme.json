@@ -1,8 +1,8 @@
 {
   "name": "aurora",
   "title": "Aurora",
-  "version": "1.5.1",
-  "author": "2.13 · zigmoon",
+  "version": "1.6.0",
+  "author": "2.13 Â· zigmoon",
   "description": "The default Fortress look: white ground, hairline grid, one accent colour.",
   "colors": { "accent": "#0a66ff", "background": "#ffffff" }
 }

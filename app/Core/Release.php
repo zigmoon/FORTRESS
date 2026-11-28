@@ -73,6 +73,17 @@ final class Release
     {
         $history = [
             [
+                'version' => '1.6.0',
+                'date' => '2026-11-28',
+                'notes' => [
+                    'download.v16_note_1',
+                    'download.v16_note_2',
+                    'download.v16_note_3',
+                    'download.v16_note_4',
+                    'download.v16_note_5',
+                ],
+            ],
+            [
                 'version' => '1.5.1',
                 'date' => '2026-11-07',
                 'notes' => [

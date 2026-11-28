@@ -19,6 +19,7 @@
   <a href="https://github.com/zigmoon/FORTRESS/releases/latest"><img src="https://img.shields.io/github/v/release/zigmoon/FORTRESS?style=flat-square&label=version&color=0a66c2&sort=semver" alt="Dernière version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-propri%C3%A9taire_2.13-0b0d10?style=flat-square" alt="Licence propriétaire 2.13"></a>
   <a href="docs/DEPLOYMENT.md"><img src="https://img.shields.io/badge/php-8.2_%E2%86%92_8.4-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2 à 8.4"></a>
+  <a href="#bases-de-données"><img src="https://img.shields.io/badge/bases-SQLite_%C2%B7_MySQL_%C2%B7_PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white" alt="SQLite, MySQL ou PostgreSQL"></a>
   <a href="docs/SECURITY.md"><img src="https://img.shields.io/badge/d%C3%A9pendances-0-2ea44f?style=flat-square" alt="Zéro dépendance"></a>
   <a href="app/lang/"><img src="https://img.shields.io/badge/langues-FR_EN_ES_DE-4b5563?style=flat-square" alt="Quatre langues"></a>
   <a href="docs/"><img src="https://img.shields.io/badge/documentation-8_chapitres-4b5563?style=flat-square" alt="Documentation"></a>
@@ -66,14 +67,22 @@ limites conformes à son débit réel (30 min / 320 Mo), et les cases à cocher,
 états d’extension et les mises en page mobiles du panneau ont été repris. Le CMS
 est publié par **2.13 · zigmoon**.
 
+**1.6.0** ouvre le choix de la base : **PostgreSQL** rejoint SQLite et
+MySQL/MariaDB comme troisième moteur proposé à l’installation. Le schéma n’est pas
+traduit à la volée — `SERIAL`, `INSERT … RETURNING id`, `ILIKE`, index
+`IF NOT EXISTS` : l’installeur écrit du PostgreSQL natif, teste la connexion avant
+le moindre fichier et verrouille ensuite. Les schémas SQLite et MySQL restent
+**identiques à la 1.5.1** : aucun site existant n’a de migration à faire. Voir
+[Bases de données](#bases-de-données).
+
 Ce dossier est une **application PHP autonome**. Rien ici ne demande Composer,
 Node.js, une étape de compilation ou un CDN tiers — et aucune requête ne quitte
 votre serveur, sauf si vous configurez un fournisseur d’IA.
 
 ## Points clés
 
-- **Tourne sur un hébergement PHP ordinaire** — PHP 8.2 à 8.4, PDO, SQLite ou
-  MySQL.
+- **Tourne sur un hébergement PHP ordinaire** — PHP 8.2 à 8.4, PDO, et le moteur
+  de votre choix : SQLite (par défaut), MySQL/MariaDB ou PostgreSQL.
 - **Téléchargement en un clic** — la page d’accueil sert un ZIP prêt à téléverser,
   construit depuis l’installation en cours, sans état d’exécution (`/download`).
 - **L’installeur se lance tout seul** au premier déploiement, il est protégé
@@ -125,9 +134,41 @@ votre serveur, sauf si vous configurez un fournisseur d’IA.
 ## Prérequis
 
 - PHP 8.2+ (`openssl` et `fileinfo` requis ; `mbstring` recommandé).
-- `pdo_sqlite` (recommandé) ou `pdo_mysql`.
+- Un des trois pilotes PDO : `pdo_sqlite` (recommandé), `pdo_mysql` ou
+  `pdo_pgsql`. Un seul suffit — celui du moteur que vous choisirez.
 - Apache avec `mod_rewrite`/`mod_headers`, ou Nginx + PHP-FPM.
 - Un dossier `storage/` accessible en écriture.
+
+## Bases de données
+
+Trois moteurs, un seul code, le même durcissement. Le choix se fait au deuxième
+écran de l’installeur ; la connexion est testée avant que le moindre fichier ne
+soit écrit, et `storage/config.php` fige ensuite la décision.
+
+| Moteur | Quand le choisir | Ce que Fortress fait réellement |
+| --- | --- | --- |
+| **SQLite** (défaut) | Site unique, hébergement mutualisé, sauvegarde par simple copie | Un fichier `storage/app.db`, WAL, clés étrangères, `busy_timeout` |
+| **MySQL / MariaDB** | L’existant de l’hébergeur, plusieurs serveurs applicatifs | `InnoDB`/`utf8mb4`, mode SQL strict, index déclarés à la création |
+| **PostgreSQL** | Équipe, réplication, PITR, rôles à privilèges minimaux | `SERIAL`, `RETURNING id`, `ILIKE` pour la recherche, `SMALLINT` pour les booléens, `current_schema()` pour l’introspection |
+
+Points à connaître :
+
+- **Un schéma par moteur, écrit à la main.** Pas de couche d’abstraction qui
+  traduit à la volée : [app/Core/Migrator.php](app/Core/Migrator.php) produit du
+  DDL natif pour les trois, et `Database::insert()` renvoie la clé générée sur
+  chacun (y compris par `RETURNING id`, car PostgreSQL n’a pas de
+  `lastInsertId()` sans nom de séquence).
+- **La recherche est insensible à la casse partout** : `LIKE` sur SQLite et
+  MySQL, `ILIKE` sur PostgreSQL — sans `lower()` qui casserait les index.
+- **Aucune migration automatique entre moteurs.** Choisir PostgreSQL à
+  l’installation, c’est partir sur une base neuve ; pour reprendre un site
+  existant, exportez le contenu (API REST ou `llms-full.txt`) ou copiez les
+  tables avec votre propre outil.
+- **Une seule extension PDO à activer** : `pdo_sqlite`, `pdo_mysql` ou
+  `pdo_pgsql`. L’installeur signale en clair lequel manque.
+- **Le studio live, les médias, les sessions et les journaux restent sur le
+  disque**, quel que soit le moteur : `storage/` reste la seule zone d’état, et
+  donc la seule à sauvegarder avec la base.
 
 ## Installation, étape par étape
 
@@ -153,16 +194,17 @@ install`, pas de `npm build` : l’archive que vous téléchargez *est* l’appl
 3. **Ouvrez le site dans un navigateur.** `index.php` se redirige vers
    `/install.php`. Aucun fichier de configuration à créer à la main.
 4. **Répondez aux quatre écrans.** Prérequis (vérifiés automatiquement), base de
-   données (SQLite par défaut — aucun identifiant à inventer ; MySQL si vous
-   préférez), nom du site et langues, compte administrateur. L’installeur écrit
-   `storage/config.php` et se verrouille avec `storage/install.lock`.
+   données (SQLite par défaut — aucun identifiant à inventer ; MySQL/MariaDB ou
+   PostgreSQL si vous préférez), nom du site et langues, compte administrateur.
+   L’installeur écrit `storage/config.php` et se verrouille avec
+   `storage/install.lock`.
 5. **Connectez-vous et verrouillez.** `/admin/login` avec le compte que vous
    venez de créer, puis **Compte → Double authentification** et **Réglages →
    Sécurité → Forcer HTTPS**. Le fichier de verrouillage fait refuser toute
    nouvelle exécution à `/install.php`.
 6. **Écrivez, puis sauvegardez.** Remplacez les pages de démonstration, publiez.
-   Puis copiez `storage/app.db`, `storage/config.php` et `storage/uploads/` —
-   c’est tout l’état du site.
+   Puis copiez `storage/app.db` (ou exportez votre base MySQL/PostgreSQL),
+   `storage/config.php` et `storage/uploads/` — c’est tout l’état du site.
 
 ```text
 https://example.com/             site public + page d’accueil
@@ -203,7 +245,7 @@ Fortress/
 ├── assets/                 CSS/JS/SVG (aucun CDN) + demo/ médias d’exemple
 ├── plugins/                extensions d’exemple : seo-pro, contact-form
 ├── docs/                   déploiement, thèmes, médias, sécurité, extensions, REST, IA, live
-├── storage/                config, base SQLite, téléversements, sessions, journaux (privé)
+├── storage/                config, base locale, téléversements, sessions, journaux (privé, hors Git)
 ├── tools/                  export-landing.php, build-demo-media.php
 ├── dist/                   sortie générée — jamais versionnée
 └── tests/router.php        routeur pour le serveur PHP intégré
@@ -509,7 +551,7 @@ L’installation que vous exploitez peut se mettre en paquet elle-même :
 
 ```text
 /download                        → la page de téléchargement (version, prérequis, historique)
-/download/fortress-cms-1.5.1.zip → l’archive elle-même (pièce jointe) ; les autres noms → 404
+/download/fortress-cms-1.6.0.zip → l’archive elle-même (pièce jointe) ; les autres noms → 404
 ```
 
 L’archive est construite à la demande par `Core\Release` (un écrivain ZIP écrit à
@@ -592,6 +634,10 @@ Ouvrez <http://127.0.0.1:8099>. L’installeur s’exécute à la première requ
 gardez `127.0.0.1` (pas une IP du réseau local) pour que le studio live puisse
 accéder à la caméra.
 
+Le dossier est **à la fois la source et l’installation locale** : `storage/`
+contient `config.php`, `install.lock` et `app.db`, tous ignorés par Git. Un
+`git status` reste donc propre après une session de travail.
+
 ### Revenir à une installation neuve
 
 Supprimez l’état d’exécution et rechargez le site — l’installeur repart :
@@ -617,6 +663,18 @@ php -S 127.0.0.1:8099 -t . tests/router.php
 Le routeur embarqué bloque `app/`, `storage/`, `plugins/`, `docs/`, `tests/` et
 les extensions sensibles, et envoie les chemins inconnus à `index.php` — le même
 comportement que les règles Apache.
+
+Pour couvrir les trois moteurs, vérifiez ce que PHP expose avant de tester :
+
+```bash
+php -r 'echo implode(", ", PDO::getAvailableDrivers()), PHP_EOL;'
+# sqlite, mysql  →  installez php-pgsql puis relancez pour tester PostgreSQL
+```
+
+Le schéma PostgreSQL doit rester vérifiable sans serveur lancé : relisez le DDL
+produit par `Migrator` dans [app/Core/Migrator.php](app/Core/Migrator.php), la
+branche `'pgsql'` y est explicite (`SERIAL`, `VARCHAR` pour les empreintes,
+`SMALLINT` pour les booléens).
 
 ## Langage de design
 
@@ -721,5 +779,5 @@ Le logiciel est fourni « en l’état », sans garantie d’aucune sorte. Voir
 ---
 
 <p align="center">
-  <sub>Fortress CMS 1.5.1 — conçu et développé en France par 2.13 · zigmoon.</sub>
+  <sub>Fortress CMS 1.6.0 — conçu et développé en France par 2.13 · zigmoon.</sub>
 </p>
