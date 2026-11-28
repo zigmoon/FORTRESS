@@ -35,8 +35,12 @@ final class Session
         ini_set('session.use_trans_sid', '0');
         ini_set('session.cookie_httponly', '1');
         ini_set('session.cookie_samesite', 'Lax');
-        ini_set('session.sid_length', '48');
-        ini_set('session.sid_bits_per_character', '6');
+        /* PHP 8.4 deprecates both settings and fixes the identifier format;
+           keep the 48-character ids on the versions that still allow it. */
+        if (PHP_VERSION_ID < 80400) {
+            ini_set('session.sid_length', '48');
+            ini_set('session.sid_bits_per_character', '6');
+        }
         ini_set('session.gc_maxlifetime', '86400');
         ini_set('session.cookie_secure', $request->isSecure() ? '1' : '0');
         session_cache_limiter('');

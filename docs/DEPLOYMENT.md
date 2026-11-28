@@ -1,8 +1,8 @@
 # Deployment
 
-Fortress CMS targets ordinary shared hosting and small VPS instances: PHP 8.2+,
-PDO and a writable `storage/` directory. No Composer, Node.js or build step is
-required.
+Fortress CMS targets ordinary shared hosting and small VPS instances: PHP 8.2+
+(8.2 to 8.4 tested), PDO and a writable `storage/` directory. No Composer,
+Node.js or build step is required.
 
 ## Requirements
 

@@ -133,7 +133,8 @@ votre serveur, sauf si vous configurez un fournisseur d’IA.
 
 ## Prérequis
 
-- PHP 8.2+ (`openssl` et `fileinfo` requis ; `mbstring` recommandé).
+- PHP 8.2 à 8.4 (8.3 conseillé ; `openssl` et `fileinfo` requis, `mbstring`
+  recommandé). Le code n’impose aucun plafond : 8.2 est le minimum testé.
 - Un des trois pilotes PDO : `pdo_sqlite` (recommandé), `pdo_mysql` ou
   `pdo_pgsql`. Un seul suffit — celui du moteur que vous choisirez.
 - Apache avec `mod_rewrite`/`mod_headers`, ou Nginx + PHP-FPM.
